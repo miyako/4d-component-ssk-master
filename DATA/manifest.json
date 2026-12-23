@@ -1,0 +1,477 @@
+{
+ "b_20270101.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_07.files/b_20270101.zip",
+  "modified": "Mon, 21 Dec 2026 01:10:39 GMT",
+  "size": 1304768,
+  "sha256": "3b0e31b9dee94bbeda4b959226e56639c603908735c1d31ec04d72f46e552249",
+  "rows": 28510
+ },
+ "c_20260417.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260417.csv",
+  "modified": "Fri, 17 Apr 2026 06:02:45 GMT",
+  "size": 1016158,
+  "sha256": "8c1176ac9d4ce8a29901cad5a845de04a6a7b843fb1dd13d7e67b633be9e899c",
+  "rows": 4626
+ },
+ "c_20260507.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260507.csv",
+  "modified": "Thu, 07 May 2026 08:16:18 GMT",
+  "size": 111607,
+  "sha256": "e839620ccb6e0d0b85c7435972ce834dbe97e965bb59fd10df878daa6e93be6d",
+  "rows": 440
+ },
+ "c_20260529.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260529.csv",
+  "modified": "Fri, 29 May 2026 08:49:51 GMT",
+  "size": 442872,
+  "sha256": "c71eb3a40fa79bc5cb3d5c290e4c5d71596416eec892603c47f60c1c958fdbf2",
+  "rows": 3691
+ },
+ "c_20260605.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260605.csv",
+  "modified": "Fri, 05 Jun 2026 08:26:16 GMT",
+  "size": 11922,
+  "sha256": "590c18153e9b24c7fd49c6c195f85527131f6f6a8df9c6b2b6edc0a4f5a8d8cf",
+  "rows": 67
+ },
+ "c_20260619.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260619.csv",
+  "modified": "Fri, 19 Jun 2026 09:17:23 GMT",
+  "size": 5973,
+  "sha256": "6842ae17c5ccee4db734742813458ddf292ba0a93b06386f5ac4dea9e48ed24b",
+  "rows": 33
+ },
+ "c_20260626.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260626.csv",
+  "modified": "Fri, 26 Jun 2026 08:37:51 GMT",
+  "size": 7770,
+  "sha256": "823419783010d68abb32ff8636fc5801a0d9bc4f447362d2e6a969ccee76a844",
+  "rows": 37
+ },
+ "c_20260724.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260724.csv",
+  "modified": "Fri, 24 Jul 2026 06:55:37 GMT",
+  "size": 541,
+  "sha256": "295adb0a2a6091b4dfda024b633d28c0b288ca90875a34fd83708764d7a5061d",
+  "rows": 2
+ },
+ "c_20260731.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260731.csv",
+  "modified": "Fri, 31 Jul 2026 07:51:30 GMT",
+  "size": 730,
+  "sha256": "3127bc5a20ada054ce546a49ca62f8733edb805088b101e71a7acad5cd2e9534",
+  "rows": 5
+ },
+ "c_20260807.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260807.csv",
+  "modified": "Fri, 07 Aug 2026 02:31:12 GMT",
+  "size": 144,
+  "sha256": "6c59d00a1247082017e2584bf43408b2deafce21f0a3d46db0350f6436daae5b",
+  "rows": 1
+ },
+ "c_20260911.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260911.csv",
+  "modified": "Fri, 11 Sep 2026 01:22:31 GMT",
+  "size": 10010,
+  "sha256": "2a94e8375429c7b8d2d11822db21581cc34c12c0954880ea93afb43e964c6057",
+  "rows": 91
+ },
+ "c_20261001.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20261001.csv",
+  "modified": "Thu, 01 Oct 2026 05:30:15 GMT",
+  "size": 2176,
+  "sha256": "224ff455241ac1db32f8882e5d675696fe0fa1a97098f7896c8308878757c979",
+  "rows": 9
+ },
+ "c_20261112.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20261112.csv",
+  "modified": "Thu, 12 Nov 2026 02:28:05 GMT",
+  "size": 408,
+  "sha256": "36fa8b61f4816197e3bb1dda854df38d6fa8d147b891aa2eff19c7b46aa4762d",
+  "rows": 2
+ },
+ "c_ALL20261112.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_ALL20261112.zip",
+  "modified": "Thu, 12 Nov 2026 02:27:59 GMT",
+  "size": 155423,
+  "sha256": "db69ef0bed1d90c31145482eb797a0b40f6d2f4fbabb2e91d5b41fb5b3c3008d",
+  "rows": 4509
+ },
+ "ippanmeishohoumaster_261204.xlsx": {
+  "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/dl/ippanmeishohoumaster_261204.xlsx",
+  "modified": "Thu, 03 Dec 2026 01:00:25 GMT",
+  "size": 122545,
+  "sha256": "c83b6417634a6e1a10e302772f3f1f2545a593c2265ae0627592c892e71699d9"
+ },
+ "rezept-master-01-20261104.csv": {
+  "url": "https://www.mhlw.go.jp/content/001699878.csv",
+  "modified": "Wed, 04 Nov 2026 05:02:21 GMT",
+  "size": 932452,
+  "sha256": "80c3f5c00bbed46593711981d3caf8e0fe698b33471c87e051ebd224067c2e8a",
+  "rows": 1178
+ },
+ "rezept-master-03-20260515.csv": {
+  "url": "https://www.mhlw.go.jp/content/001699880.csv",
+  "modified": "Fri, 15 May 2026 06:01:47 GMT",
+  "size": 2619,
+  "sha256": "706eac573073a47bb57404239709ebcbc06c037debb8c1c9958dd65c0157e05b",
+  "rows": 12
+ },
+ "rezept-master-06-20260204.csv": {
+  "url": "https://www.mhlw.go.jp/content/001650081.csv",
+  "modified": "Wed, 04 Feb 2026 06:04:35 GMT",
+  "size": 8440,
+  "sha256": "5797e9710ec156a74808ad61ca82725f2ba489013c8d5bf5c8deeb9d5550f5f2",
+  "rows": 45
+ },
+ "s_20260306.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260306.csv",
+  "modified": "Fri, 06 Mar 2026 02:55:23 GMT",
+  "size": 3068640,
+  "sha256": "6e09deedc4a689eee9c641fe84d110f04dc21181a2ac8090d8eb1229ddd66a7a",
+  "rows": 4996
+ },
+ "s_20260318.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260318.csv",
+  "modified": "Wed, 18 Mar 2026 07:02:42 GMT",
+  "size": 463565,
+  "sha256": "7260edcf2ad4c0c5e4b1ee3dc55627c3f0c41d938639ded5695855d5e399fc31",
+  "rows": 925
+ },
+ "s_20260325.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260325.csv",
+  "modified": "Thu, 26 Mar 2026 02:53:59 GMT",
+  "size": 161123,
+  "sha256": "a56de6b6715985c5456ead8f3c544b26fb16f51780d23241232a2e6db1f44ddb",
+  "rows": 295
+ },
+ "s_20260401.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260401.csv",
+  "modified": "Wed, 01 Apr 2026 04:05:57 GMT",
+  "size": 1264945,
+  "sha256": "5f8f4b0684fdde8f55fba1ce49dc9a93b46b0480061e78581d79443833fe4c04",
+  "rows": 2550
+ },
+ "s_20260410.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260410.csv",
+  "modified": "Fri, 10 Apr 2026 07:14:53 GMT",
+  "size": 199276,
+  "sha256": "3da87bd4e2030b602ee472547610cd42e4aaf89edb405eb24d6dd3362047ae80",
+  "rows": 395
+ },
+ "s_20260417.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260417.csv",
+  "modified": "Fri, 17 Apr 2026 06:52:19 GMT",
+  "size": 238405,
+  "sha256": "91e553c94c636533c2dc2c1dce2627faa95b33e8f1ef6d97fff323a645589403",
+  "rows": 472
+ },
+ "s_20260501.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260501.csv",
+  "modified": "Fri, 01 May 2026 07:18:20 GMT",
+  "size": 489217,
+  "sha256": "8055e7af0113f025b02fcd505103af451c018dcd243bdad6211ef6941830944d",
+  "rows": 1023
+ },
+ "s_20260522.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260522.csv",
+  "modified": "Fri, 22 May 2026 06:45:28 GMT",
+  "size": 29646,
+  "sha256": "c2053a17f97a284d6b18570a8351e1cad6d133f75b84fe4e282cefe66e1e5400",
+  "rows": 57
+ },
+ "s_20260601.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260601.csv",
+  "modified": "Mon, 01 Jun 2026 09:46:12 GMT",
+  "size": 106642,
+  "sha256": "e30d5e3dedeea19837384c5514a174589bdd2b4ffb73d961fda617da62382141",
+  "rows": 224
+ },
+ "s_20260605.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260605.csv",
+  "modified": "Fri, 05 Jun 2026 08:34:23 GMT",
+  "size": 209342,
+  "sha256": "d098cc1ba79efae1b943e8dfcdba8e93bd061abd04e52d74e690119843af70f5",
+  "rows": 448
+ },
+ "s_20260619.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260619.csv",
+  "modified": "Fri, 19 Jun 2026 08:48:11 GMT",
+  "size": 230771,
+  "sha256": "deaee4015c0c834d64121eeec9ecc42b28f8f81ff74ffded22deda10eb78ef90",
+  "rows": 427
+ },
+ "s_20260701.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260701.csv",
+  "modified": "Wed, 01 Jul 2026 04:13:32 GMT",
+  "size": 3848,
+  "sha256": "af6df5ae527573e03fbc6c95158f09f69df3b32c321fa9e7d9b9bad09290d25c",
+  "rows": 7
+ },
+ "s_20260724.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260724.csv",
+  "modified": "Fri, 24 Jul 2026 09:45:04 GMT",
+  "size": 237572,
+  "sha256": "5e54961108423acd2cc7ae9f1bbee3b8ec0fb3f5c3d4f58c2b72c9eefe438b10",
+  "rows": 512
+ },
+ "s_20260731.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260731.csv",
+  "modified": "Fri, 31 Jul 2026 06:52:02 GMT",
+  "size": 924,
+  "sha256": "a5a87c4b3207c207c25b51b7edaccddddad9145cf60972590a8d97c225cf113e",
+  "rows": 2
+ },
+ "s_20260901.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260901.csv",
+  "modified": "Tue, 01 Sep 2026 06:17:25 GMT",
+  "size": 3920,
+  "sha256": "050ed1374d0ea123e974feeb76eb16a45a1a715faa79b5551113abf59f251cb8",
+  "rows": 7
+ },
+ "s_20260911.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260911.csv",
+  "modified": "Mon, 14 Sep 2026 02:42:20 GMT",
+  "size": 3403,
+  "sha256": "dbf35e23cae4d3ea7c1bf6c9b2b7f1300a5bac5261f42b97e490a5b3e2393b86",
+  "rows": 6
+ },
+ "s_20261001.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20261001.csv",
+  "modified": "Thu, 01 Oct 2026 06:13:12 GMT",
+  "size": 1468,
+  "sha256": "f856f45a8cd8307fb269d36b903da577571e6e9aab911120ba1ad12ce973ba95",
+  "rows": 2
+ },
+ "s_20261013.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20261013.csv",
+  "modified": "Tue, 13 Oct 2026 04:38:02 GMT",
+  "size": 3986,
+  "sha256": "3f4a9ab2aebebecc69feb97d36270bda614bf9fc10efbc1997e04387136d5b67",
+  "rows": 8
+ },
+ "s_20261102.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20261102.csv",
+  "modified": "Mon, 02 Nov 2026 06:05:20 GMT",
+  "size": 2043,
+  "sha256": "5c6fbda22083120883f52379e0c378f9cb28c15815f31f69b8357947ba520073",
+  "rows": 3
+ },
+ "s_20261201.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20261201.csv",
+  "modified": "Tue, 01 Dec 2026 01:43:42 GMT",
+  "size": 3717,
+  "sha256": "48040b2296c41dcdf740987b9c81a878135f12604c2efa9f74b3f60b2c894865",
+  "rows": 5
+ },
+ "s_ALL20261201.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_ALL20261201.zip",
+  "modified": "Tue, 01 Dec 2026 05:03:27 GMT",
+  "size": 591702,
+  "sha256": "e08de0274e63c6b22b145bcd09219f6ed0e1924bc930ed6ac5c4edd640aad3d0",
+  "rows": 11841
+ },
+ "t_20260529.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_20260529.csv",
+  "modified": "Fri, 29 May 2026 08:46:16 GMT",
+  "size": 3636,
+  "sha256": "4199252e92a957df4bf4bd310e8d687989871bb13da12157acf55494eef06ff2",
+  "rows": 17
+ },
+ "t_20260831.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_20260831.csv",
+  "modified": "Mon, 31 Aug 2026 01:12:13 GMT",
+  "size": 8055,
+  "sha256": "505dc04f7bce57b7a8494c651aede232f8aacb7a604c2c3e37d26e00acfc3594",
+  "rows": 32
+ },
+ "t_20261001.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_20261001.csv",
+  "modified": "Thu, 01 Oct 2026 05:45:37 GMT",
+  "size": 662,
+  "sha256": "c9d275883559574218da1d8f8903e5889d1abc435a355bc0015b52c3bc121e02",
+  "rows": 3
+ },
+ "t_20261130.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_20261130.csv",
+  "modified": "Mon, 30 Nov 2026 01:08:44 GMT",
+  "size": 4303,
+  "sha256": "7c3182df6cc2d1524db977b4c4a177e5c9aefbad2ee75f724337a22f5f416596",
+  "rows": 19
+ },
+ "t_ALL20260305.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_ALL20260305.zip",
+  "skipped": "replaced by a later 全件 file"
+ },
+ "t_ALL20260501.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_ALL20260501.zip",
+  "modified": "Fri, 01 May 2026 05:23:24 GMT",
+  "size": 55748,
+  "sha256": "969982ed868b2113776e0daab25fee5aa08531f1782187cfb3b3cfead823d577",
+  "rows": 1388
+ },
+ "t_ALL20261130.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_ALL20261130.zip",
+  "modified": "Mon, 30 Nov 2026 01:08:50 GMT",
+  "size": 56967,
+  "sha256": "817a4642840647e48fd321bf4ea12ec90b82a6b52401e003f113662c0eef0b32",
+  "rows": 1421
+ },
+ "tp20261204-01_03.xlsx": {
+  "url": "https://www.mhlw.go.jp/topics/2026/04/xls/tp20261204-01_03.xlsx",
+  "modified": "Thu, 03 Dec 2026 01:02:12 GMT",
+  "size": 216743,
+  "sha256": "2358ca62a82cf53a23708a5c0909d92b2d4d03baa055c8cb9c9fc2be92ba8a7f"
+ },
+ "tp20261215-01_01.xlsx": {
+  "url": "https://www.mhlw.go.jp/topics/2026/04/xls/tp20261215-01_01.xlsx",
+  "modified": "Mon, 14 Dec 2026 01:11:36 GMT",
+  "size": 738027,
+  "sha256": "848694b2ece5ab8a5b8466b16a6eddfef3bdb6e3056dd52e45d05cdd03cb1598"
+ },
+ "tp20261215-01_02.xlsx": {
+  "url": "https://www.mhlw.go.jp/topics/2026/04/xls/tp20261215-01_02.xlsx",
+  "modified": "Mon, 14 Dec 2026 01:11:47 GMT",
+  "size": 392053,
+  "sha256": "bac0ec7834df975e5e92487eb7c32d9d2e0092296672f9666a1c39eff2e2e1cd"
+ },
+ "y_20260414.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260414.csv",
+  "modified": "Mon, 13 Apr 2026 05:29:27 GMT",
+  "size": 7489,
+  "sha256": "8ee094c330fe695292fc67d704b3a2163a3d822eced3fe9e78bbeabc771dc27f",
+  "rows": 24
+ },
+ "y_20260512.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260512.csv",
+  "modified": "Mon, 11 May 2026 07:04:49 GMT",
+  "size": 129998,
+  "sha256": "4bf820e91fd3f4bae879d510829fd334ee76ed52f64d368a0f77cc5ce5f5c1d6",
+  "rows": 838
+ },
+ "y_20260519.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260519.csv",
+  "modified": "Mon, 18 May 2026 06:48:50 GMT",
+  "size": 9912,
+  "sha256": "2a12cf25706ba1cd04174601ef5e3bd9aa820be8a133164669c03edd59ca6df9",
+  "rows": 32
+ },
+ "y_20260522.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260522.csv",
+  "modified": "Thu, 21 May 2026 09:02:45 GMT",
+  "size": 2010,
+  "sha256": "9381bfc158999365b2b6e3e7d57496fa65c26369a4ba21fc5c315647b92cd3ea",
+  "rows": 10
+ },
+ "y_20260611.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260611.csv",
+  "modified": "Thu, 11 Jun 2026 05:21:56 GMT",
+  "size": 26037,
+  "sha256": "eaf3d9a255e87e763ceb7d8800cb6c9d29d4c88b7b76904e3785b79dfba610ff",
+  "rows": 82
+ },
+ "y_20260619.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260619.csv",
+  "modified": "Fri, 19 Jun 2026 08:37:52 GMT",
+  "size": 218,
+  "sha256": "124ed68e7ab72a980dd639ab2a65a069d88ca1a14cf01e1ebd9d5b6fb8d3dea3",
+  "rows": 1
+ },
+ "y_20260630.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260630.csv",
+  "modified": "Tue, 30 Jun 2026 04:12:33 GMT",
+  "size": 40810,
+  "sha256": "8ec8396875638da2e860544a96e37e00e3784438432fcebbf80aa24dd7d66f7d",
+  "rows": 265
+ },
+ "y_20260714.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260714.csv",
+  "modified": "Tue, 14 Jul 2026 01:17:35 GMT",
+  "size": 4153,
+  "sha256": "4cb8180fc9bdb43ebe12766f8ea6575448027f21792ad621ca16b8e5e7c4e23c",
+  "rows": 23
+ },
+ "y_20260812.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260812.csv",
+  "modified": "Mon, 10 Aug 2026 02:17:54 GMT",
+  "size": 3975,
+  "sha256": "cc722da8295fbf5f8d062d2900034625c3e18555100697473d22907ba7d84af9",
+  "rows": 14
+ },
+ "y_20260911.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260911.csv",
+  "modified": "Fri, 11 Sep 2026 01:51:06 GMT",
+  "size": 40810,
+  "sha256": "06cece34c49a1311480f89c36a1b555554bb917b5c6468c4ba2b3b93b463ef44",
+  "rows": 265
+ },
+ "y_20261001.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261001.csv",
+  "modified": "Thu, 01 Oct 2026 05:53:44 GMT",
+  "size": 339201,
+  "sha256": "3b94a1ca1081ee1fecbe1bce9646e3e5f13d2d909a149c0f5c47e1708ff69562",
+  "rows": 1022
+ },
+ "y_20261013.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261013.csv",
+  "modified": "Tue, 13 Oct 2026 04:34:01 GMT",
+  "size": 6394,
+  "sha256": "7fe72c2b3329751f148ac404212910dd3f720d97373577051903b608a12d51fd",
+  "rows": 29
+ },
+ "y_20261112.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261112.csv",
+  "modified": "Thu, 12 Nov 2026 02:45:45 GMT",
+  "size": 73685,
+  "sha256": "bd1b140aa2f6c73c09b5e2fd97b830f31fed8a9853395bb7d321a8eb4ff3436c",
+  "rows": 439
+ },
+ "y_20261203.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261203.csv",
+  "modified": "Tue, 15 Dec 2026 01:15:20 GMT",
+  "size": 11319,
+  "sha256": "1f2875aead1805074724fd7b37e3384fa040189b03b5f22e2bb0c192a6311650",
+  "rows": 32,
+  "page_rows": 163
+ },
+ "y_20261214.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261214.csv",
+  "modified": "Mon, 14 Dec 2026 01:40:19 GMT",
+  "size": 565,
+  "sha256": "2eaaa6ba7203171a2b8bbd213caff27c097fff8088f8357210b3179e8a44ce3b",
+  "rows": 2
+ },
+ "y_ALL20260305.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20260305.zip",
+  "skipped": "replaced by a later 全件 file"
+ },
+ "y_ALL20260312.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20260312.zip",
+  "skipped": "replaced by a later 全件 file"
+ },
+ "y_ALL20260317.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20260317.zip",
+  "skipped": "replaced by a later 全件 file"
+ },
+ "y_ALL20260319.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20260319.zip",
+  "modified": "Thu, 19 Mar 2026 10:22:34 GMT",
+  "size": 814706,
+  "sha256": "2ebf3ca0d641718d9b3f36ed496b1db20f594bb8933d79e3d08f80ab95cc1098",
+  "rows": 18372
+ },
+ "y_ALL20261214.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20261214.zip",
+  "modified": "Tue, 15 Dec 2026 01:25:58 GMT",
+  "size": 877560,
+  "sha256": "a78952021c2c1764abeed58fc20ed4a3462b3ec932612e67f320785773a37bee",
+  "rows": 19466
+ },
+ "z_20270101.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_08.files/z_20270101.zip",
+  "modified": "Mon, 21 Dec 2026 01:15:58 GMT",
+  "size": 54941,
+  "sha256": "77c73e8a43d080f1d448e371267881e62f875f01f3ab1958ac8ce3271045dec1",
+  "rows": 2397
+ }
+}
