@@ -30,7 +30,13 @@ h2 { font-size: 1.35rem; margin-bottom: 1rem; }
 h3 { font-size: 1.05rem; }
 .intro p { margin-top: 1rem; max-width: 34rem; color: var(--soft); font-size: 1.05rem; }
 
-.art { display: none; }
+/* A strip of sachets. On small screens it comes in from the empty upper right corner,
+   so that it does not push the download button down. */
+.intro { position: relative; z-index: 0; }
+.art {
+  position: absolute; z-index: -1; top: -5.25rem; right: -1.25rem;
+  width: min(100vw - 15rem, 10rem); height: auto;
+}
 
 /* The paper bag of a pharmacy: a printed double rule and a cut upper edge. */
 .bag {
@@ -108,14 +114,15 @@ dd { margin: 0; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabu
 footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--soft); font-size: .9rem; display: grid; gap: .5rem; }
 
 @media (min-width: 44rem) {
+  .art { width: 14rem; }
   .bag { padding: 3.25rem 2.25rem 2rem; }
   .dates, .actions { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .steps { grid-template-columns: repeat(4, auto); justify-content: space-between; }
   .facts { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 }
 @media (min-width: 62rem) {
-  .intro { position: relative; }
-  .art { display: block; position: absolute; right: 0; bottom: -1.2rem; width: 21rem; }
+  /* The lower end is hidden behind the bag. */
+  .art { top: auto; right: 2.5rem; bottom: -4.25rem; width: 19.5rem; }
   .strip { grid-template-columns: repeat(9, 1fr); }
   .strip li, .strip li:nth-child(3n) { border-width: 0 2px 0 0; min-height: 9rem; }
   .strip li:last-child { border-width: 0; }

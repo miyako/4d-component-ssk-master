@@ -20,6 +20,15 @@ const time = new Date(status.updated).toLocaleString('ja-JP', {
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
     <meta name="theme-color" content="#dcebe6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={new URL(base, Astro.site).href} />
+    <meta property="og:image" content={new URL(base + 'art/share.jpg', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={base + 'icon.svg'} />
   </head>
   <body data-base={base} data-version={status.version} data-text={JSON.stringify(t.live)}>
@@ -31,31 +40,10 @@ const time = new Date(status.updated).toLocaleString('ja-JP', {
       <section class="intro">
         <h1>{t.heading}</h1>
         <p>{t.lead}</p>
-        <svg class="art" viewBox="0 0 340 230" aria-hidden="true">
-          <defs>
-            <clipPath id="half"><rect x="-22" y="-10" width="22" height="20" /></clipPath>
-          </defs>
-          <g transform="rotate(-9 170 115)">
-            {[0, 1, 2].map((i) => (
-              <g transform={`translate(${14 + i * 104} 38)`}>
-                <rect width="104" height="150" fill="#fff" fill-opacity=".82" />
-                <path d="M10 14h84" stroke="#a9c6d3" stroke-width="3" />
-                <path d="M10 24h52" stroke="#a9c6d3" stroke-width="3" />
-                {i < 2 && <path d="M104 0v150" stroke="#7fa9bb" stroke-width="2" stroke-dasharray="5 5" />}
-                <g transform={`translate(${[36, 66, 40][i]} ${[70, 62, 84][i]}) rotate(${[-28, 34, 12][i]})`}>
-                  <rect x="-22" y="-10" width="44" height="20" rx="10" fill="#ffb199" />
-                  <rect x="-22" y="-10" width="44" height="20" rx="10" fill="#125c8c" clip-path="url(#half)" />
-                </g>
-                <g transform={`translate(${[70, 34, 74][i]} ${[108, 104, 118][i]}) rotate(${[20, -15, 50][i]})`}>
-                  <circle r="14" fill="#f6fbf9" stroke="#125c8c" stroke-width="2.500" />
-                  <path d="M-9 0H9" stroke="#125c8c" stroke-width="2.500" />
-                </g>
-                {i === 1 && <circle cx="72" cy="112" r="11" fill="#c23b22" />}
-                {i === 2 && <circle cx="34" cy="122" r="9" fill="#125c8c" />}
-              </g>
-            ))}
-          </g>
-        </svg>
+        <picture>
+          <source media="(min-width: 62rem)" srcset={base + 'art/sachets.webp'} width="575" height="620" />
+          <img class="art" src={base + 'art/sachets-small.webp'} alt="" width="515" height="448" />
+        </picture>
       </section>
 
       <section class="bag" aria-label={t.download}>
