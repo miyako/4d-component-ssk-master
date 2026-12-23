@@ -2,6 +2,7 @@
 
 The table (ck_ALL) says which comments belong to which 診療行為 or 特定器材.
 別表Ⅰ and 別表Ⅳ of the 記載要領 supply the instructions. Both use the same 項番.
+医薬品 are not in the table: 別表Ⅱ lists them by name, with their comments.
 """
 import re
 import unicodedata
@@ -19,6 +20,11 @@ HEADERS = {'1': ['項番', '区分', '診療行為名称等', '記載事項', '�
            '8': ['項番', '別表', '区分', '特定保険医療材料の機能区分', '記載事項',
                  'レセプト電算処理システム用コード', '左記コードによるレセプト表示文言']}
 TARGETS = {'1': '診療行為', '8': '特定器材'}
+MEDICINES = 'beppyo2-*.xlsx'
+MEDICINE_HEADER = ['項番', '医薬品名称', '効能・効果', '記載事項', 'レセプト電算処理システム用コード',
+                   '左記コードによるレセプト表示文言']
+# 別表Ⅱ name -> name in the price list
+MISSPELLED = {'タフィンラーカプセル小児用分散錠10mg': 'タフィンラー小児用分散錠10mg'}
 TABLE = 'ck_ALL_*.zip'
 # Codes that stand for "any": 診療行為 not specified, medicines under 選定療養 or 一部保険外療養.
 UNSPECIFIED = {'199999999', '819999999', '811999999'}
@@ -158,6 +164,79 @@ def build(rows, workbooks, コメント):
     return result, dict(sorted(index.items())), sorted(problems)
 
 
+def _product(text):
+    return plain(text).lower()
+
+
+def medicine_items(path):
+    """別表Ⅱ: [(項番, [name, ...], [(効能・効果, text, [code, ...]), ...])]
+
+    A name without a 項番 has comments of its own under the 項番 above; a cell
+    left blank there means the same as above.
+    """
+    items, numbers = [], []
+    for row in xlsx.read(path)[0][2:]:
+        if row[0].startswith('※'):
+            break
+        number, name, effect, text = (row[i].strip() for i in range(4))
+        if number:
+            numbers.append(str(int(number)))
+            above = '', ''
+        if number or name:
+            effect, text = effect or above[0], text or above[1]
+            items.append((numbers[-1], [n.strip() for n in name.split('\n') if n.strip()], []))
+        entries = items[-1][2]
+        if text or effect or not entries:
+            above = effect or above[0], text or above[1]
+            entries.append((*above, []))
+        entries[-1][2].extend(re.findall(r'\d{9}', row[4]))
+    if len(set(numbers)) != len(numbers):
+        raise ValueError(f'{path.name}: a 項番 appears twice')
+    return items
+
+
+def build_medicines(path, 医薬品, コメント, active):
+    """Return (記載事項等, {医薬品コード: [index into 記載事項等]}, problems) of 別表Ⅱ.
+
+    A name must equal the product name in the price list or in the master. The
+    workbook does not say which comments are alternatives, so each instruction
+    has one step with all its comments.
+    """
+    comments = {comment_code(r): r for r in コメント}
+    by_name, by_substance = {}, {}
+    for r in 医薬品:
+        price = r.get('後発品') or {}
+        for name in {_product(n) for n in (r['医薬品名・規格名']['漢字名称'], price.get('品名')) if n}:
+            by_name.setdefault(name, []).append(r)
+        if price:
+            by_substance.setdefault(_product(price['項目']['成分名']), []).append(r)
+    result, index, problems = [], {}, []
+    for number, names, entries in medicine_items(path):
+        found = {}
+        for name in names:
+            generic = re.fullmatch('後発品の(.+)製剤', name)
+            rows = (by_substance.get(_product(generic[1])) if generic
+                    else by_name.get(_product(MISSPELLED.get(name, name))))
+            if not rows:
+                problems.append(f'別表Ⅱ 項番 {number}: 医薬品 {name} not found')
+            found.update((r['医薬品コード'], r) for r in rows or [] if r['項目']['変更区分'] in active)
+        if unknown := [c for _, _, codes in entries for c in codes if c not in comments]:
+            raise ValueError(f'{path.name}: コメント {unknown[0]} does not exist')
+        if not found:
+            continue  # every product has ended, or none was found
+        for code in found:
+            index.setdefault(code, []).append(len(result))
+        name = '\n'.join(names)
+        result.append({
+            '別表': 'Ⅱ', '項番': number, '区分': '', '診療行為名称等': name, '診療行為名称': clean_name(name),
+            '記載事項': [{**_instruction(text), **({'効能・効果': effect} if effect else {}),
+                      'steps': [[comments[c] for c in codes]] if codes else [],
+                      '条件': [{'枝番': '', **dict.fromkeys(CONDITIONS, ''), '変更年月日': ''}] if codes else []}
+                     for effect, text, codes in entries],
+            '診療行為コード': ','.join(found)})
+    return result, index, problems
+
+
 def mismatches(rows, box, limit=20):
     """Compare the finished 記載事項等 with the official table, pair by pair."""
     wanted = {(r[行為], r[コード]) for kind in SHEETS for r in table(rows, kind)}
@@ -165,6 +244,8 @@ def mismatches(rows, box, limit=20):
     for code, refs in box['診療行為コード'].items():
         for ref in refs:
             item = box['記載事項等'][int(ref.path.rsplit('/', 1)[1])]
+            if item['別表'] == 'Ⅱ':
+                continue  # not in the table
             got |= {(code, comment_code(c)) for e in item['記載事項'] for step in e['steps']
                     for c in step if 'コメントコード' in c}
     return ([f'記載事項等: {a} lacks コメント {b}' for a, b in sorted(wanted - got)[:limit]]

@@ -137,6 +137,39 @@ class CurrentData(unittest.TestCase):
         self.assertTrue(comment_links.mismatches(rows, fewer))
         self.assertTrue(comment_links.mismatches(rows[1:], box))
 
+    def test_medicines_get_the_comments_of_their_name(self):
+        box = self.result['記載事項等']
+        path = masters.newest(self.data, comment_links.MEDICINES)[-1]
+        listed = {(n, c) for _, names, entries in comment_links.medicine_items(path)
+                  for n in names for _, _, codes in entries for c in codes}
+        got = {}
+        for code, refs in box['診療行為コード'].items():
+            items = [box['記載事項等'][int(ref.path.rsplit('/', 1)[1])] for ref in refs]
+            if items[0]['別表'] == 'Ⅱ':
+                got[code] = {comment_links.comment_code(c) for i in items for e in i['記載事項']
+                             for step in e['steps'] for c in step}
+        self.assertTrue(got.keys() <= self.result['医薬品']['code'].keys())
+        for name in ('アイモビーグ皮下注７０ｍｇペン', 'オルプロリクス静注用４０００'):
+            found = [r['医薬品コード'] for r in self.result['医薬品']['医薬品']
+                     if r['医薬品コード'] in got and (r['後発品'] or {}).get('品名') == name]
+            with self.subTest(name):
+                self.assertEqual(len(found), 1)
+                self.assertEqual(got[found[0]], {c for n, c in listed if n == name})
+
+    def test_medicines_come_after_the_other_items(self):
+        marks = [r['別表'] for r in self.result['記載事項等']['記載事項等']]
+        self.assertEqual(marks, sorted(marks, key='ⅠⅣⅡ'.index))
+
+    def test_every_subsidy_has_plausible_values(self):
+        for r in self.result['地方公費']['地方公費']:
+            item = r['項目']
+            with self.subTest(r['都道府県コード'], number=item['保険番号']):
+                self.assertTrue(r['短縮制度名'])
+                self.assertLessEqual(item['年齢開始'], item['年齢終了'])
+                self.assertIn(item['点数単価'], (0, 10))
+                self.assertIn(item['保険公費種別区分'], (2, 3, 7))
+                self.assertTrue(all(len(n) == 3 for n in item['限定保険番号']))
+
 
 class Layout(unittest.TestCase):
     """Damage one source file at a time in a copy of the newest series."""

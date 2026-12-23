@@ -1,7 +1,7 @@
 """python3 -m ssk.watch [--check]
 
 Look for new or replaced master files on the official pages and save them in
-DATA/r08. DATA/manifest.json remembers what was already seen; an entry with
+DATA/r08 and DATA/地方公費. DATA/manifest.json remembers what was already seen; an entry with
 "skipped" (any text) is never downloaded.
 """
 import argparse
@@ -21,6 +21,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
+
+from . import orca
 
 ROOT = Path(__file__).resolve().parents[2]
 SERIES = 'r08'
@@ -147,17 +149,17 @@ def generic(web):
 
 
 def instructions(web):
-    """別表Ⅰ and 別表Ⅳ of the 記載要領. The file names are numbers, which grow with each correction."""
+    """別表Ⅰ, Ⅱ and Ⅳ of the 記載要領. The file names are numbers, which grow with each correction."""
     found = {}
     for link, label, _ in _links(_page(web, INSTRUCTIONS), INSTRUCTIONS):
-        m = re.fullmatch(r'別表([ⅠⅣ])', label.split('［')[0].strip())
+        m = re.fullmatch(r'別表([ⅠⅡⅣ])', label.split('［')[0].strip())
         if m and link.endswith('.xlsx'):
             found.setdefault(m[1], set()).add(link)
-    if set(found) != {'Ⅰ', 'Ⅳ'} or any(len(links) != 1 for links in found.values()):
-        raise PageChanged(f'{INSTRUCTIONS}: expected one 別表Ⅰ and one 別表Ⅳ, found '
+    if set(found) != {'Ⅰ', 'Ⅱ', 'Ⅳ'} or any(len(links) != 1 for links in found.values()):
+        raise PageChanged(f'{INSTRUCTIONS}: expected one 別表Ⅰ, Ⅱ and Ⅳ, found '
                           f'{ {k: len(v) for k, v in found.items()} }')
     return [Item(f'beppyo{digit}-{link.rsplit("/", 1)[1]}', link)
-            for mark, digit in (('Ⅰ', 1), ('Ⅳ', 4)) for link in found[mark]]
+            for mark, digit in (('Ⅰ', 1), ('Ⅱ', 2), ('Ⅳ', 4)) for link in found[mark]]
 
 
 def rousai(web):
@@ -272,6 +274,11 @@ def update(data, web, dry_run=False):
         folder.mkdir(exist_ok=True)
         path.write_bytes(raw)
         messages.append(note)
+    known = json.dumps(seen)
+    if any((data / orca.FOLDER).glob('*.xlsx')):
+        more, problems = orca.update(data, web, seen, dry_run)
+        messages, alerts = messages + more, alerts + problems
+        added |= json.dumps(seen) != known
     # New time stamps alone are not worth a pull request; they are saved with the next file.
     if messages and not dry_run or added:
         (data / 'manifest.json').write_text(

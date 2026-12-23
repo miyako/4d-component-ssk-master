@@ -12,6 +12,12 @@
   "size": 341232,
   "sha256": "7bd26e05064d48b2a54fc2a241f7825d28980b378971cb8d30bbba845a3dcb69"
  },
+ "beppyo2-001732131.xlsx": {
+  "url": "https://www.mhlw.go.jp/content/12400000/001732131.xlsx",
+  "modified": "Fri, 31 Jul 2026 08:51:26 GMT",
+  "size": 143490,
+  "sha256": "2651e1bc4cc9e43dc1e4a544912da94004b8be877f6979a6235e0ed0e1b00a83"
+ },
  "beppyo4-001707272.xlsx": {
   "url": "https://www.mhlw.go.jp/content/12400000/001707272.xlsx",
   "modified": "Tue, 02 Jun 2026 08:37:03 GMT",
@@ -492,5 +498,302 @@
   "size": 54941,
   "sha256": "77c73e8a43d080f1d448e371267881e62f875f01f3ab1958ac8ce3271045dec1",
   "rows": 2397
+ },
+ "地方公費/00": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p00/p00-zenken_mastertable.pdf",
+  "updated": "2024-04-03",
+  "sha256": "587482afc113a1cac57bb51ce0e43401afc609378c11f29f5986ffc64e80a114",
+  "schemes": 8
+ },
+ "地方公費/01": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p01/p01-hokkaido_mastertable.pdf",
+  "updated": "2026-12-22",
+  "sha256": "24e1c1e35bc8efa836b71eb37d38cb3a1a87dac19d9901b5371d29b8f69f0ae4",
+  "schemes": 107,
+  "notes": [
+   "未使用: 442"
+  ]
+ },
+ "地方公費/02": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p02/p02-aomori_mastertable.pdf",
+  "updated": "2026-08-12",
+  "sha256": "f8e27d2cce2d63ac8e2a4ead15ed7af5c0b9f57d6e4146bfa8e5f91a54baaa93",
+  "schemes": 33
+ },
+ "地方公費/03": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p03/p03-iwate_mastertable.pdf",
+  "updated": "2025-07-14",
+  "sha256": "41a5e195deae94daabd720bdd844f582048db26e755a29c4cb5a85d3670ab0f5",
+  "schemes": 22
+ },
+ "地方公費/04": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p04/p04-miyagi_mastertable.pdf",
+  "updated": "2026-04-15",
+  "sha256": "aa67dcde4b7faaf45328112087a68b7f03a9dfb6d13ffa8a07a09c3e96b7f673",
+  "schemes": 21
+ },
+ "地方公費/05": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p05/p05-akita_mastertable.pdf",
+  "updated": "2024-08-13",
+  "sha256": "8dc267bdba296a13704795085456fc2df8c98c2036e417719d78a73977434ce2",
+  "schemes": 26
+ },
+ "地方公費/06": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p06/p06-yamagata_mastertable.pdf",
+  "updated": "2017-07-21",
+  "sha256": "12e72d98dc1d16bbf579e40ce0b29a6c238dd022fa5f3dfd54792d7bc9b074a3",
+  "schemes": 6
+ },
+ "地方公費/07": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p07/p07-fukushima_mastertable_etc.pdf",
+  "updated": "2025-10-15",
+  "sha256": "ba5dd103267171fa50cd3b51f7e02b9c340c4a3fb1ca8182956d7e61d049f7d2",
+  "schemes": 37
+ },
+ "地方公費/08": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p08/p08-ibaraki_mastertable.pdf",
+  "updated": "2026-03-16",
+  "sha256": "ea1b7a571054156208f1b4f7dff711ba937dc029e1d798aaf54303537387b2fd",
+  "schemes": 27
+ },
+ "地方公費/09": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p09/p09-tochigi_mastertable.pdf",
+  "updated": "2025-04-28",
+  "sha256": "12587c2f668c76c88dde1d932fdc7bbae8519b2378f251cc66f128d5e3e0b89b",
+  "schemes": 13
+ },
+ "地方公費/10": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p10/p10-gunma_mastertable.pdf",
+  "updated": "2026-04-14",
+  "sha256": "ec49cf14feaa4ff5e735bf419443830292eb94f1a78182272ff70f0185596310",
+  "schemes": 32
+ },
+ "地方公費/11": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p11/p11-saitama_mastertable.pdf",
+  "updated": "2026-09-24",
+  "sha256": "1b62d5c18e01a6a7b7c30b59ee75ae17d469ea7898a1f9cbda85b346233a34dc",
+  "schemes": 99
+ },
+ "地方公費/12": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p12/p12-chiba_mastertable.pdf",
+  "updated": "2026-04-16",
+  "sha256": "1e508cd9e022f09b0af72633ad7e9d4a020434434d378e3c6c1f5e18cc18bf88",
+  "schemes": 37
+ },
+ "地方公費/13": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p13/p13-tokyo_mastertable.pdf",
+  "updated": "2025-04-22",
+  "sha256": "6de2b8ec1bfac52f5217a5154540710215f54b68a22ab4c0885360252ee711dc",
+  "schemes": 44
+ },
+ "地方公費/14": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p14/p14-kanagawa_mastertable.pdf",
+  "updated": "2026-08-12",
+  "sha256": "03c64d8bb6169f752537fac08d5e78388ff1988e93ffb98d35bb9820e4f97213",
+  "schemes": 35
+ },
+ "地方公費/15": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p15/p15-niigata_mastertable.pdf",
+  "updated": "2026-09-14",
+  "sha256": "d476228e16dd94dc622ebd8d571bd7f2c29a8a3654539a33195feb586498e36e",
+  "schemes": 61
+ },
+ "地方公費/16": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p16/p16-toyama_mastertable.pdf",
+  "updated": "2026-07-23",
+  "sha256": "aec858170a72abb61981dd8f3593bd7804b608df45287c03c52d98b8d457de62",
+  "schemes": 15
+ },
+ "地方公費/17": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p17/p17-ishikawa_mastertable.pdf",
+  "updated": "2025-12-16",
+  "sha256": "479125ecc0652ce98fe6fe4aed6d85092cc6487bafb9c4d854a88b5c9d40d02a",
+  "schemes": 17
+ },
+ "地方公費/18": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p18/p18-fukui_mastertable.pdf",
+  "updated": "2020-10-16",
+  "sha256": "7a68c6a405f72070603d2248134ec78d2b68aa4eadb41fc01eb38404429315bd",
+  "schemes": 10
+ },
+ "地方公費/19": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p19/p19-yamanashi_mastertable.pdf",
+  "updated": "2025-02-13",
+  "sha256": "393e5420a95d2015ce4069e537888177b8f64cc29518605d53b3b56fecf0b1b4",
+  "schemes": 9
+ },
+ "地方公費/20": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p20/p20-nagano_mastertable.pdf",
+  "updated": "2025-07-31",
+  "sha256": "67443cc38f4fe6dfc18d1ad8ef1b9446e668098ea2353fee0c0ecd9ef5392b77",
+  "schemes": 39
+ },
+ "地方公費/21": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p21/p21-gifu_mastertable.pdf",
+  "updated": "2026-08-24",
+  "sha256": "08b510e0874c61e2bcb814ebb8f5855a9c3475385aa4ee138275529fca270676",
+  "schemes": 63
+ },
+ "地方公費/22": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p22/p22-shizuoka_mastertable.pdf",
+  "updated": "2026-09-29",
+  "sha256": "a0d0cba28acbc02058da001eabd0442e85075be0c70a1b09c19ab2e6d79a9a57",
+  "schemes": 28
+ },
+ "地方公費/23": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p23/p23-aichi_mastertable.pdf",
+  "updated": "2026-11-11",
+  "sha256": "a9620fa605a978227eff38f9f1a895c3042348fa502e1b13a08f910a0a00a351",
+  "schemes": 30
+ },
+ "地方公費/24": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p24/p24-mie_mastertable.pdf",
+  "updated": "2025-08-13",
+  "sha256": "b1c0a9cc0ac4d110ae8c44b19dcabfade40521d2fcd761deeda6aea708cde36b",
+  "schemes": 22
+ },
+ "地方公費/25": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p25/p25-shiga_mastertable.pdf",
+  "updated": "2026-08-07",
+  "sha256": "be9950cc2502059e660e7fd0806dffd7b12141cea8c0d5917bd67553fe7b7efd",
+  "schemes": 63
+ },
+ "地方公費/26": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p26/p26-kyoto_mastertable.pdf",
+  "updated": "2026-08-07",
+  "sha256": "23ab730999603e682d17557943aebbd1726209959a87c9b9bb5cd0630f282d21",
+  "schemes": 30
+ },
+ "地方公費/27": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p27/p27-osaka_mastertable.pdf",
+  "updated": "2025-03-18",
+  "sha256": "715e00500b9b1394f8520960114456647f714c7164c08b92ec617e83cfc376e7",
+  "schemes": 51,
+  "notes": [
+   "1日上限回数: empty for 保険番号 387"
+  ]
+ },
+ "地方公費/28": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p28/p28-hyogo_mastertable.pdf",
+  "updated": "2026-08-28",
+  "sha256": "4b28998dc9aec127513796ca572382b9fea809733630b28966254426089a8399",
+  "schemes": 149
+ },
+ "地方公費/29": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p29/p29-nara_mastertable.pdf",
+  "updated": "2026-07-15",
+  "sha256": "c77c7cbc22b3fbd004d3189429eb7c90e3fda9103d3364128aa0dba0353cf65d",
+  "schemes": 32
+ },
+ "地方公費/30": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p30/p30-wakayama_mastertable.pdf",
+  "updated": "2026-10-23",
+  "sha256": "aab08fbaff653d1695c7a358dd42f9538d293b5438107f244c4507d122dc1aa4",
+  "schemes": 28
+ },
+ "地方公費/31": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p31/p31-tottori_mastertable.pdf",
+  "updated": "2025-03-10",
+  "sha256": "cce536f378fa6f2287f17abab40b59c287fd1fe59c60762decb53209b488ebbf",
+  "schemes": 36
+ },
+ "地方公費/32": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p32/p32-shimane_mastertable.pdf",
+  "updated": "2026-12-22",
+  "sha256": "c90b65077765cd97bc398ae4104bbb3816b15829496c61e578463563422c50c2",
+  "schemes": 23
+ },
+ "地方公費/33": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p33/p33-okayama_mastertable.pdf",
+  "updated": "2024-08-21",
+  "sha256": "ec076d657765657e6fa5ba569ebebf6084b7f5698824f9775540a0246b9c38e3",
+  "schemes": 47
+ },
+ "地方公費/34": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p34/p34-hiroshima_mastertable.pdf",
+  "updated": "2026-12-15",
+  "sha256": "8018fe373347d7e0c48fee199d4602d14d69d0f25f09b35594254b88cf9dede6",
+  "schemes": 22
+ },
+ "地方公費/35": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p35/p35-yamaguchi_mastertable.pdf",
+  "updated": "2025-09-16",
+  "sha256": "7a683bb2c90f1c33979fe60143eefba1e902cda7ee896eee4e1767ebb85251c3",
+  "schemes": 33
+ },
+ "地方公費/36": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p36/p36-tokushima_mastertable.pdf",
+  "updated": "2026-06-29",
+  "sha256": "b64cdefd18cbc6ba0505b2c00c749d566e8a69329fc3d12c3b65c0b67b47cbba",
+  "schemes": 10
+ },
+ "地方公費/37": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p37/p37-kagawa_mastertable.pdf",
+  "updated": "2026-10-16",
+  "sha256": "cea2d6de8af5f8310bcb7c05b10a10ea5aa220b116c3c99159cc541ce784074c",
+  "schemes": 47,
+  "notes": [
+   "年齢（開始－終了）: no dash in 1 3"
+  ]
+ },
+ "地方公費/38": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p38/p38-ehime_mastertable.pdf",
+  "updated": "2021-08-13",
+  "sha256": "bb3d79d3a8edfe3d749866327318092aed75932a43e8d4ac26036ee7ca996dd4",
+  "schemes": 7
+ },
+ "地方公費/39": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p39/p39-kochi_mastertable.pdf",
+  "updated": "2026-04-01",
+  "sha256": "79f969f2367e1cf91d9073708b346e537de7f4927f0585478ba5ba7c20567e48",
+  "schemes": 25
+ },
+ "地方公費/40": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p40/p40-fukuoka_mastertable.pdf",
+  "updated": "2026-11-26",
+  "sha256": "8acaf29c83ab58e3b71979f5ef6a99ae4862e265a110dd6752cf5ea2d3c7598d",
+  "schemes": 91
+ },
+ "地方公費/41": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p41/p41-saga_mastertable.pdf",
+  "updated": "2026-12-09",
+  "sha256": "94a509ded50b2fc60c7a1697c47f8579433f7833118f719e840bdf9c6cc1a0b3",
+  "schemes": 21
+ },
+ "地方公費/42": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p42/p42-nagasaki_mastertable.pdf",
+  "updated": "2026-11-17",
+  "sha256": "f1892a76295502eb4f9417cac17d902a2b5c998674622601df4d8fe97b60029a",
+  "schemes": 29
+ },
+ "地方公費/43": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p43/p43-kumamoto_mastertable-20261231.pdf",
+  "updated": "2025-10-15",
+  "sha256": "bc8cc1fbf3abbab4834bb354538e1f1470c43099949d111c0377fadd9d3e63b8",
+  "schemes": 37
+ },
+ "地方公費/44": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p44/p44-oita_mastertable.pdf",
+  "updated": "2026-02-12",
+  "sha256": "94e8bc1b7feba0f4579c8f4eb396dbacae8d7eace424ec9fbc299b55f410de19",
+  "schemes": 30
+ },
+ "地方公費/45": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p45/p45-miyazaki_mastertable.pdf",
+  "updated": "2025-05-14",
+  "sha256": "e7a1dab7d0391be33f534b109df541b713df2c2642b870323708304321fa2373",
+  "schemes": 23
+ },
+ "地方公費/46": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p46/p46-kagoshima_mastertable.pdf",
+  "updated": "2025-03-07",
+  "sha256": "ddde730fe70e74a1473a1b4a1a71ae6266d025c81ccba61154984cddd565c93e",
+  "schemes": 5
+ },
+ "地方公費/47": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p47/p47-okinawa_mastertable.pdf",
+  "updated": "2024-12-17",
+  "sha256": "3331223fe914cfb8b2f9e615d39c6f85ef0254f9820f3cea904ea47927d1fad0",
+  "schemes": 7
  }
 }

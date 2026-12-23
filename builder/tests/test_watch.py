@@ -69,15 +69,15 @@ class Watch(unittest.TestCase):
 
     def test_downloads_once(self):
         messages, alerts = watch.update(self.data, self.site)
-        self.assertEqual((len(messages), alerts), (16, []))
-        self.assertEqual(len(list((self.data / 'r08').iterdir())), 16)
+        self.assertEqual((len(messages), alerts), (17, []))
+        self.assertEqual(len(list((self.data / 'r08').iterdir())), 17)
         self.assertIn('ippanmeishohoumaster_261204.xlsx', watch.load_manifest(self.data))
         self.site.fetched.clear()
         self.assertEqual(watch.update(self.data, self.site), ([], []))
         self.assertFalse([u for u in self.site.fetched if not u.endswith('.html')])
 
     def test_check_only_changes_nothing(self):
-        self.assertEqual(len(watch.update(self.data, self.site, dry_run=True)[0]), 16)
+        self.assertEqual(len(watch.update(self.data, self.site, dry_run=True)[0]), 17)
         self.assertEqual(list(self.data.iterdir()), [])
 
     def test_new_replaced_and_short_files(self):
@@ -92,11 +92,11 @@ class Watch(unittest.TestCase):
         watch.update(self.data, self.site)
         (self.data / 'manifest.json').unlink()
         self.assertEqual(watch.update(self.data, self.site)[0], [])
-        self.assertEqual(len(watch.load_manifest(self.data)), 16)
+        self.assertEqual(len(watch.load_manifest(self.data)), 17)
 
     def test_skipped_file_is_left_alone(self):
         (self.data / 'manifest.json').write_text(json.dumps({'t_ALL20270101.zip': {'skipped': 'x'}}), 'utf-8')
-        self.assertEqual(len(watch.update(self.data, self.site)[0]), 15)
+        self.assertEqual(len(watch.update(self.data, self.site)[0]), 16)
 
     def test_new_price_list_replaces_the_old_one(self):
         watch.update(self.data, self.site)
@@ -121,7 +121,7 @@ class Watch(unittest.TestCase):
         self.site.files[watch.PRICES.format(2027)] = b''
         self.site.rousai('令和8年6月改定版', '令和10年6月改定版')
         messages, alerts = watch.update(self.data, self.site)
-        self.assertEqual((len(messages), len(alerts)), (15, 3))
+        self.assertEqual((len(messages), len(alerts)), (16, 3))
 
     def test_error_page_is_not_saved(self):
         self.site.files[watch.KIHON + 'f/t_20270101.csv'] = b'<html>busy</html>'

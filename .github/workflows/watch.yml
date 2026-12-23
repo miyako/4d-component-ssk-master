@@ -33,6 +33,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: pdftotext
+        run: sudo apt-get update -q && sudo apt-get install -qy poppler-utils
+
       - name: watch
         run: |
           git config user.name 'github-actions[bot]'

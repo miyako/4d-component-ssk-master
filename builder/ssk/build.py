@@ -42,6 +42,13 @@ def build(data, legacy=False, **options):
         workbooks = {kind: masters.newest(data, sheet.pattern)[-1] for kind, sheet in comment_links.SHEETS.items()}
         items, index, missing = comment_links.build(
             masters.read_csv(masters.newest(data, comment_links.TABLE)[-1]), workbooks, records['コメント'])
+        # 医薬品 come last, so that the others keep their places.
+        more, medicines, unknown = comment_links.build_medicines(
+            masters.newest(data, comment_links.MEDICINES)[-1], records['医薬品'], records['コメント'], masters.ACTIVE)
+        if both := index.keys() & medicines.keys():
+            raise ValueError(f'記載事項等: {min(both)} is not only a 医薬品')
+        index.update((code, [i + len(items) for i in rows]) for code, rows in medicines.items())
+        items, missing = items + more, missing + unknown
     problems += ['記載事項等 ' + m for m in missing]
     if not items or not index:
         raise ValueError('記載事項等: no records')

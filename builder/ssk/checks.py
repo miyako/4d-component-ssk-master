@@ -63,9 +63,10 @@ def layout(data):
             found.append(f'{path.name}: unexpected row: {bad[:9]}')
         elif any(any(r[18:]) for r in rows):
             found.append(f'{path.name}: data in columns that were unused')
-    for kind, sheet in comment_links.SHEETS.items():
-        for path in masters.newest(data, sheet.pattern):
-            head, header = xlsx.read(path)[0][1], comment_links.HEADERS[kind]
+    sheets = [(sheet.pattern, comment_links.HEADERS[kind]) for kind, sheet in comment_links.SHEETS.items()]
+    for pattern, header in [*sheets, (comment_links.MEDICINES, comment_links.MEDICINE_HEADER)]:
+        for path in masters.newest(data, pattern):
+            head = xlsx.read(path)[0][1]
             if [re.sub(r'\s', '', c) for c in head[:len(header)]] != header:
                 found.append(f'{path.name}: the header row has changed')
     return found
@@ -89,11 +90,12 @@ def links(result):
             check('診療行為', r, r['項目']['年齢加算' + i]['注加算診療行為コード'], '診療行為')
     for r in result['傷病名']['傷病名']:
         check('傷病名', r, r['項目']['移行先コード'], '傷病名')
-    ended = {code for name in ('診療行為', '特定器材', 'コメント') for code, ref in result[name]['code'].items()
-             if result[name][name][int(ref.path.rsplit('/', 1)[1])]['項目']['変更区分'] in masters.ENDED}
+    ended = {r[name + 'コード'] if name != 'コメント' else comment_links.comment_code(r)
+             for name in ('診療行為', '特定器材', '医薬品', 'コメント') for r in result[name][name]
+             if r['項目']['変更区分'] in masters.ENDED}
     for code in result['記載事項等']['診療行為コード']:
         if code in ended or code not in comment_links.UNSPECIFIED and not any(
-                code in result[name]['code'] for name in comment_links.TARGETS.values()):
+                code in result[name]['code'] for name in ('医薬品', *comment_links.TARGETS.values())):
             found.append(f'記載事項等: {code} has ended or does not exist')
     used = {comment_links.comment_code(c) for item in result['記載事項等']['記載事項等'] for e in item['記載事項']
             for step in e['steps'] for c in step if 'コメントコード' in c}

@@ -50,7 +50,7 @@ Things to know:
 - "Allow GitHub Actions to create and approve pull requests" must be on (repository Settings → Actions → General). While it is off, the watcher opens an issue with a link instead.
 - If a page changes its layout, or a new fiscal year or series starts, the watcher opens an issue. A new series needs new addresses in `ssk/watch.py` and a new folder.
 - A pull request closed without merging comes back the next day. To ignore a file for good, add `"skipped": "reason"` to its entry in `DATA/manifest.json` on `main`.
-- 地方公費 is not watched.
+- 地方公費 comes from PDF tables. A table that cannot be read with certainty is left as it was, and the watcher opens an issue.
 
 To look for new files on your own computer (`--check` only lists them):
 
@@ -65,6 +65,7 @@ cd builder && python3 -m ssk.watch --check
 | `DATA/` | files up to September 2025 |
 | `DATA/r06/` | the rest of the 令和6年 series, merged by date with `DATA/` |
 | `DATA/r08/` | the 令和8年 series, applied afterwards; the watcher adds files here |
+| `DATA/地方公費/` | one workbook per prefecture, written by the watcher |
 
 The series are kept apart because they overlap: both have an `s_20260501.csv`. 労災 files have no date in their official names, so they are saved as `rezept-master-NN-<更新日>.csv`. For 一般名 and 薬価 only the newest series is read; replace the old file when adding a new one.
 
@@ -89,21 +90,36 @@ The series are kept apart because they overlap: both have an `s_20260501.csv`. �
 | `ck_ALL_*.zip`, コメント関連テーブル | which 診療行為 or 特定器材 takes which コメント |
 | `beppyo1-*.xlsx`, 別表Ⅰ (医科) | instructions for 診療行為 |
 | `beppyo4-*.xlsx`, 別表Ⅳ | instructions for 特定器材 |
+| `beppyo2-*.xlsx`, 別表Ⅱ | comments and instructions for 医薬品 |
 
-The table and the workbooks share the same 項番, so nothing is matched by name. The workbooks are saved under their official number, e.g. `001732129.xlsx`.
+The table and the workbooks share the same 項番, so 診療行為 and 特定器材 are not matched by name. The workbooks are saved under their official number, e.g. `001732129.xlsx`.
 
 - Each 枝番 of the table is one element of `steps`. `条件` has one object for each step: 枝番, 条件区分, 非算定理由コメント, 入外区分, 算定回数 and 変更年月日 (when it starts to apply, which can be in the future).
-- `別表` is new: `Ⅰ` or `Ⅳ`. 項番 is unique only within a 別表.
+- `別表` is new: `Ⅰ`, `Ⅱ` or `Ⅳ`. 項番 is unique only within a 別表.
+- 医薬品 are not in the table. 別表Ⅱ names products, and a name must equal the 品名 of the price list or the name in the master. A name that is not found is reported.
+- 別表Ⅱ items come last. `診療行為コード` holds their 医薬品 codes, and `効能・効果` says when an instruction is limited to some indications. The workbook does not say which comments are alternatives, so each instruction has one step with all of them, and `条件` is blank.
 - An item appears more than once when its 診療行為 do not all take the same comments.
 - What the workbook marks 紙レセのみ記載 is left out, such as 算定日. Electronic claims do not need it.
 - 199999999 (診療行為 not specified), 819999999 (選定療養) and 811999999 (一部保険外療養) are codes from the table, not records in a master.
 
 `DATA/記載事項等/` and `ssk/kisai.py` match by name, as the 4D export did. Only the test against release 0.1.62 uses them.
 
+## 地方公費
+
+The workbooks are made from the 保険番号マスタ tables that the [ORCA project](https://www.orca.med.or.jp/receipt/users/chihoukouhi/index.html) publishes as PDF. `ssk/orca.py` reads them by position with `pdftotext` (`brew install poppler`). Building does not need it.
+
+- A workbook is overwritten when its table changes, so do not edit it by hand.
+- When a page has a table up to a date and one from the next day, the one valid today is used. The next run after that date takes the new one.
+- The schemes for every prefecture (84x) follow at the end of each workbook.
+- 福島県 has a second table (福島市 and others), which differs in 保険番号 245; the table for the other cities is used. 福岡県 has one for 北九州市 and others, which differs in レセプト請求 of 141 and 241; the table for 福岡市 and others is used.
+- Footnote marks (※, ▲) are dropped. `DATA/manifest.json` keeps the date of each table and notes such as an empty cell, which counts as 0.
+- 食事療養費 is in the workbooks but not in the zip, as in the 4D export.
+- ORCA lists some 保険番号 twice, in 長野県, 岡山県 and 山口県. Both are kept.
+
 ## Known gaps
 
-- 地方公費: in `17. 石川県.xlsx` and `27. 大阪府.xlsx` the values are one row lower than their labels from 年齢 onwards, so 点数単価 holds an age, and so on. They are imported as they are.
-- 記載事項等: 別表Ⅱ (医薬品), Ⅲ (検査値), 歯科, 調剤 and 訪問看護 are not imported.
+
+- 記載事項等: 別表Ⅲ (検査値), 歯科, 調剤 and 訪問看護 are not imported.
 
 ## Files
 
@@ -113,6 +129,7 @@ The table and the workbooks share the same 項番, so nothing is matched by name
 | `ssk/masters.py` | CSV and Excel import, 差分 merge, 医薬品 joins |
 | `ssk/columns.py` | CSV column of each field |
 | `ssk/comment_links.py` | 記載事項等 |
+| `ssk/orca.py` | 地方公費 tables, PDF to workbook |
 | `ssk/kisai.py`, `ssk/kisai_rules.py` | 記載事項等 as in release 0.1.62 |
 | `ssk/reconcile.py` | comparison with the official 全件 files |
 | `ssk/checks.py` | all other checks |
