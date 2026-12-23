@@ -4,7 +4,7 @@
 	"author": "Keisuke Miyako <keisuke.miyako@4d.com>",
 	"license": "MIT",
 	"repository": "https://github.com/miyako/4d-component-ssk-master",
-	"version": "0.1.64",
+	"version": "0.1.65",
 	"release_name": "2026年12月23日",
 	"tool": {
 		"platform": "macos",
