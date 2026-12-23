@@ -99,12 +99,11 @@ class Linker:
         return self.medical.get(code)
 
 
-def build(folder, 診療行為, 特定器材, コメント, continuations=False):
+def build(folder, 診療行為, 特定器材, コメント, legacy=False):
     """Return (記載事項等, {診療行為コード: [index into 記載事項等]}, problems).
 
     Rows marked "*" in column F or G continue the item above. The 4D version
-    reads the marks but never imports those rows, so published files hold only
-    the first condition of each item. continuations=True includes them.
+    read the marks but skipped those rows; legacy=True does the same.
     """
     files = sorted([*folder.glob('記載事項等*.xlsx'), *folder.glob('摘要欄への記載事項等一覧*.xlsx')])
     if len(files) != 1:
@@ -117,7 +116,7 @@ def build(folder, 診療行為, 特定器材, コメント, continuations=False)
             continue
         same_comment = '*' in fold(r[6])             # G: 前のコメントのつづき
         same_item = same_comment or '*' in fold(r[5])  # F: 前の事項の条件のつづき
-        if same_item and not continuations:
+        if same_item and legacy:
             continue
         if not same_item:
             name = clean_name(r[2])

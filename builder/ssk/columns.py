@@ -1,6 +1,8 @@
 """Column maps for the CSV masters, extracted from the 4D import classes.
 
 Each entry is (path in the output record, zero-based CSV column).
+
+傷病名 変更年月日 reads column 22; the 4D class read 23, the 廃止年月日.
 """
 
 傷病名_OBJECTS = [
@@ -26,7 +28,7 @@ Each entry is (path in the output record, zero-based CSV column).
     (('項目', '保険請求外区分'), 19),
     (('項目', '特定疾患等対象区分'), 20),
     (('項目', '収載年月日'), 21),
-    (('項目', '変更年月日'), 23),
+    (('項目', '変更年月日'), 22),
     (('項目', '廃止年月日'), 23),
     (('項目', '傷病名基本名称_変更情報'), 24),
     (('項目', '傷病名省略名称_変更情報'), 25),
@@ -469,4 +471,14 @@ Each entry is (path in the output record, zero-based CSV column).
     ('158', '椎体'),
     ('159', '初診時'),
     ('160', '１分娩当り'),
+]
+
+# 令和8年度改定で追加された項目
+診療行為_COLUMNS_R08 = [
+    (('項目', '物価対応料区分'), 131),
+    (('項目', '物価対応料グループ区分'), 132),
+    (('項目', '臓器移植実施体制確保加算'), 133),
+    (('項目', '内視鏡手術用支援機器加算'), 134),
+    (('項目', '遠隔電子処方箋活用加算等'), 135),
+    (('項目', '外科医療確保特別加算'), 136),
 ]

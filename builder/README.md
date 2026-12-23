@@ -8,23 +8,84 @@ cd builder && python3 -m ssk
 
 The zips go to `dist/`; use `--data` and `--out` for other folders.
 
+Nothing is written unless all of these pass; otherwise the build lists the problems and exits with an error:
+
+- **Official files**: active records equal the newest 全件 files, field by field.
+- **Layout**: the files of the newest series have the expected columns, codes and Excel headers, and no data in a column that is not imported.
+- **Links**: 単位, 注加算診療行為コード and 移行先コード point to existing records.
+- **Counts**: no master loses records, and none changes by more than 10% from `counts.json`. After a revision, check the new numbers and run with `--accept-counts`.
+- **Zips**: each one is read back and compared before all nine are moved to `dist/`.
+
+It also reports what the 差分 files had missed before each 全件 file.
+
+To test the zips in 4D, through the component in a host project (`acceptance/`):
+
+```bash
+cd builder && python3 -m ssk.acceptance --tool4d /path/to/tool4d.app/Contents/MacOS/tool4d
+```
+
+This compares `get()`, `query()` and record counts with the zips. It uses a temporary home folder, so downloaded masters in your own are neither used nor changed.
+
 ```bash
 cd builder && python3 -m unittest discover -s tests
 ```
 
-The tests rebuild the data of release 0.1.64 from its git tag and require the `.data` files to be byte-identical to the released ones (記載事項等: to 0.1.62, because 0.1.64 shipped it empty).
+The tests check three things:
+
+- **The port is exact.** With `legacy=True` the builder repeats the 4D import. The data of release 0.1.64, rebuilt from its git tag, must be byte-identical to the released `.data` files (記載事項等: to 0.1.62, because 0.1.64 shipped it empty).
+- **The checks work.** They must pass on the current data and catch damaged data.
+
+- **The watcher works**, on a small copy of the official pages.
+
+## Updates and releases
+
+1. **Watch** (`.github/workflows/watch.yml`, daily at 18:30 in Japan) compares the official pages with `DATA/manifest.json`, saves new and replaced files in `DATA/r08/` and opens a pull request. It lists the files, the records added, changed and ended, and any failed check. While it is open, later files are added to it, and commits made in it by hand are kept.
+2. **Check** builds the zips of a pull request and tests them in 4D. The zips are attached to its run.
+3. Merging starts **Export**, which builds and tests again, raises the version and publishes the release. If a check fails, nothing is released and the version stays.
+
+**Publish** does the same and adds the signed component. Start it by hand.
+
+Things to know:
+
+- "Allow GitHub Actions to create and approve pull requests" must be on (repository Settings → Actions → General). While it is off, the watcher opens an issue with a link instead.
+- If a page changes its layout, or a new fiscal year or series starts, the watcher opens an issue. A new series needs new addresses in `ssk/watch.py` and a new folder.
+- A pull request closed without merging comes back the next day. To ignore a file for good, add `"skipped": "reason"` to its entry in `DATA/manifest.json` on `main`.
+- 地方公費 and 記載事項等 are not watched.
+
+To look for new files on your own computer (`--check` only lists them):
+
+```bash
+cd builder && python3 -m ssk.watch --check
+```
+
+## Source files
+
+| Folder | Contents |
+|---|---|
+| `DATA/` | files up to September 2025 |
+| `DATA/r06/` | the rest of the 令和6年 series, merged by date with `DATA/` |
+| `DATA/r08/` | the 令和8年 series, applied afterwards; the watcher adds files here |
+
+The series are kept apart because they overlap: both have an `s_20260501.csv`. 労災 files have no date in their official names, so they are saved as `rezept-master-NN-<更新日>.csv`. For 一般名 and 薬価 only the newest series is read; replace the old file when adding a new one.
+
+- **差分 (`.csv`)**: a blank cell means "unchanged".
+- **全件 (`.zip`)**: every cell counts, and records it no longer lists have ended. Their 廃止年月日 comes from the 経過措置 date. If there is none it stays `99999999`, and the build reports how many.
+
+`y_20261203.csv` has 32 rows, although its page says 163. The other 131 come from `y_ALL20261214.zip`.
 
 ## Differences from the 4D export
 
-- `廃止年月日` is taken from the 差分 row that ends a record. The 4D import left it at `99999999`.
-- 記載事項等 is filled again.
-- `ID` numbers follow sorted file names. The 4D export used the order in which the runner listed the files, so `ID` could already change between releases.
+- 廃止年月日 is set on ended records. The 4D import left it at `99999999`.
+- Records that a 全件 file drops are kept and marked 変更区分 9, including 傷病名 and 修飾語.
+- 診療行為 has the six items added in 令和8年 (物価対応料区分 to 外科医療確保特別加算).
+- 傷病名 変更年月日 is read from its own column. The 4D import read 廃止年月日 twice.
+- 記載事項等 is filled again and includes the continuation rows marked `*`.
+- `ID` numbers follow the file order used here, so they differ from earlier releases.
 
-## Behaviour kept from the 4D import
+## Known gaps
 
-- 傷病名 `変更年月日` holds the value of `廃止年月日` (column 24 is read twice; 変更年月日 is column 23).
-- Rows of the 記載事項等 workbook marked `*` (continuations) are skipped. `kisai.build(..., continuations=True)` includes them.
-- 地方公費: in `17. 石川県.xlsx` and `27. 大阪府.xlsx` the values are one row lower than their labels from 年齢 onwards, so 点数単価 holds an age, and so on.
+- 地方公費: in `17. 石川県.xlsx` and `27. 大阪府.xlsx` the values are one row lower than their labels from 年齢 onwards, so 点数単価 holds an age, and so on. They are imported as they are.
+- 記載事項等 still uses the 2022 workbook and matches by name.
 
 ## Files
 
@@ -34,4 +95,9 @@ The tests rebuild the data of release 0.1.64 from its git tag and require the `.
 | `ssk/masters.py` | CSV and Excel import, 差分 merge, 医薬品 joins |
 | `ssk/columns.py` | CSV column of each field |
 | `ssk/kisai.py`, `ssk/kisai_rules.py` | 記載事項等 name matching |
+| `ssk/reconcile.py` | comparison with the official 全件 files |
+| `ssk/checks.py` | all other checks |
+| `ssk/acceptance.py`, `acceptance/` | test in 4D |
+| `ssk/watch.py`, `watch.sh` | find new files, open the pull request |
+| `ssk/report.py` | text of the pull request |
 | `ssk/build.py` | the nine assets |

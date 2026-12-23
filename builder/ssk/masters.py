@@ -21,17 +21,41 @@ def number(text):
 
 # ---- CSV ---------------------------------------------------------------
 
-def csv_files(data, *patterns):
-    """Matching .csv/.zip files, oldest first by the date in the name."""
-    found = [p for pattern in patterns for p in data.glob(pattern)
-             if p.suffix.lower() in ('.csv', '.txt', '.zip')]
+def _date(path):
+    m = re.search(r'(\d{8})', path.stem)
+    if not m:
+        raise ValueError(f'{path.name}: no date in the file name')
+    return m[1]
 
-    def date(path):
-        m = re.search(r'(\d{8})', path.stem)
-        if not m:
-            raise ValueError(f'{path.name}: no date in the file name')
-        return m[1], path.name
-    return sorted(found, key=date)
+
+def is_full(path):
+    """全件 files are published zipped, 差分 files as plain CSV."""
+    return path.suffix.lower() == '.zip'
+
+
+def csv_files(data, pattern, legacy=False):
+    """Matching files in the order they apply.
+
+    DATA/ and DATA/r06 belong to the same series and are merged by date.
+    DATA/r08 follows as a whole, because the two series overlap in time (both
+    have an s_20260501.csv).
+    """
+    def ordered(*folders):
+        found = [p for folder in folders for p in folder.glob(pattern)
+                 if p.suffix.lower() in ('.csv', '.txt', '.zip')]
+        return sorted(found, key=lambda p: (_date(p), is_full(p), p.name))
+    if legacy:
+        return ordered(data)
+    return ordered(data, data / 'r06') + ordered(data / 'r08')
+
+
+def newest(data, pattern, legacy=False):
+    """The Excel files of the latest series that has any."""
+    for folder in [data] if legacy else [data / 'r08', data / 'r06', data]:
+        found = sorted(folder.glob(pattern))
+        if found:
+            return found
+    raise ValueError(f'{pattern}: no file')
 
 
 def read_csv(path):
@@ -72,26 +96,43 @@ FIELDS = {
     '診療行為': ('診療行為コード', '診療行為省略名称', '新又は現点数', '旧点数', '項目', '基本漢字名称'),
     '医薬品': ('医薬品コード', '医薬品名・規格名', '単位', '新又は現金額', '旧金額', '項目', '基本漢字名称', '一般名処方マスタ'),
 }
-# Column of 廃止年月日. コメント has none.
+# Columns of 廃止年月日 and 経過措置年月日 (or 経過措置・使用期限). コメント has neither.
 END_DATE = {'医薬品': 30, '特定器材': 29, '診療行為': 87}
+TRANSITION_DATE = {'医薬品': ('項目', '経過措置年月日又は商品名医薬品コード使用期限'),
+                   '特定器材': ('項目', '経過措置年月日')}
+NO_DATE = ('', '0', '00000000', '99999999')
 
 
-def upsert(name, files, fix_end_date=True):
-    """Apply full and 差分 files in order.
+def upsert(name, files, legacy=False, full=is_full, problems=None, drift=None):
+    """Apply 全件 and 差分 files in order; return {key: record}.
 
-    A blank cell in a later file means "unchanged". Ended records keep their
-    other fields; the 4D version also left 廃止年月日 at 99999999, which
-    fix_end_date=False reproduces.
+    差分: a blank cell means "unchanged".
+    全件: every cell counts, and a record that is no longer listed has ended.
+    Ended records are kept, with their 廃止年月日.
+
+    drift, if given, receives one entry per 全件 file that had 差分 before it:
+    what the 差分 had missed. It is corrected by the 全件 file either way.
+
+    legacy=True reproduces the 4D import: 全件 files were applied like 差分,
+    and 廃止年月日 stayed at 99999999.
     """
     objects = getattr(columns, name + '_OBJECTS')
     cols = getattr(columns, name + '_COLUMNS')
+    if not legacy:
+        cols = cols + getattr(columns, name + '_COLUMNS_R08', [])
     records = {}
     for path in files:
-        for line, row in enumerate(read_csv(path), 1):
+        whole = not legacy and full(path)
+        listed = set()
+        rows = read_csv(path)
+        if whole and records and drift is not None:
+            drift.append(_drift(name, records, rows, cols, path))
+        for line, row in enumerate(rows, 1):
             change = row[0]
             if change not in ACTIVE | ENDED:
                 raise ValueError(f'{path.name}:{line}: unknown 変更区分 {change!r}')
             key = tuple(row[2:5]) if name == 'コメント' else row[2]
+            listed.add(key)
             record = records.get(key)
             if record is None:
                 if change in ENDED:
@@ -103,25 +144,75 @@ def upsert(name, files, fix_end_date=True):
             if change in ACTIVE:
                 for field, i in cols:
                     if i < len(row):
-                        _put(record, field, row[i], True)
-            elif fix_end_date and name in END_DATE:
+                        _put(record, field, row[i], not whole)
+            elif not legacy and name in END_DATE:
                 _put(record, ('項目', '廃止年月日'), row[END_DATE[name]], True)
-    return _ordered(records.values(), FIELDS[name])
+        if whole:
+            _end_unlisted(name, records, listed, path, problems)
+    return records
 
 
-def replace(name, files):
-    """傷病名 and 修飾語 are published whole, so exactly one file is expected."""
-    if len(files) != 1:
+def _drift(name, records, rows, cols, path):
+    active = {k for k, r in records.items() if r['項目']['変更区分'] in ACTIVE}
+    listed, changed, added = set(), {}, []
+    for row in rows:
+        if row[0] in ENDED:
+            continue
+        key = tuple(row[2:5]) if name == 'コメント' else row[2]
+        listed.add(key)
+        if key not in active:
+            added.append(key)
+            continue
+        for field, i in cols:
+            value = records[key]
+            for k in field:
+                value = value.get(k) if value else None
+            if value != row[i]:
+                changed['/'.join(field)] = changed.get('/'.join(field), 0) + 1
+    return {'master': name, 'file': path.name, 'records': len(rows), 'missing': added,
+            'extra': sorted(active - listed), 'fields': changed}
+
+
+def _end_unlisted(name, records, listed, path, problems):
+    undated = 0
+    for key, record in records.items():
+        item = record['項目']
+        if key in listed or item['変更区分'] in ENDED:
+            continue
+        item['変更区分'] = '9'
+        if item.get('廃止年月日') in NO_DATE:
+            field = TRANSITION_DATE.get(name)
+            limit = item[field[1]] if field else ''
+            if limit in NO_DATE:
+                undated += 1  # the source never says when it ended
+            else:
+                item['廃止年月日'] = limit
+    if undated and problems is not None:
+        problems.append(f'{name}: {undated} records are missing from {path.name} without an end date')
+
+
+def replace(name, files, legacy=False, problems=None):
+    """傷病名 and 修飾語 are always published whole.
+
+    Codes that only an older file lists are kept, marked as ended.
+    """
+    if legacy and len(files) != 1:
         raise ValueError(f'{name}: expected one file, found {[f.name for f in files]}')
     cols = getattr(columns, name + '_COLUMNS')
     records = {}
-    for row in read_csv(files[0]):
-        if row[2] not in records and row[0] == '9':
-            continue
-        record = records.setdefault(row[2], {})
-        record['項目'] = {'変更区分': row[0]}
-        for field, i in cols:
-            _put(record, field, row[i], False)
+    for path in files:
+        listed = set()
+        for row in read_csv(path):
+            if row[2] not in records and row[0] == '9':
+                continue
+            listed.add(row[2])
+            record = records.setdefault(row[2], {})
+            record['項目'] = {'変更区分': row[0]}
+            for field, i in cols:
+                if legacy and name == '傷病名' and field == ('項目', '変更年月日'):
+                    i = 23
+                _put(record, field, row[i], False)
+        _end_unlisted(name, records, listed, path, problems)
     return _ordered(records.values(), FIELDS[name])
 
 
@@ -230,30 +321,61 @@ def local_subsidies(paths):
     return items
 
 
-def load(data, fix_end_date=True, price_files=None, subsidy_files=None):
+# 診療報酬 file, 労災 file
+SOURCES = {
+    'コメント': ('c_*', 'rezept-master-06*'),
+    '診療行為': ('s_*', 'rezept-master-01*'),
+    '特定器材': ('t_*', 'rezept-master-03*'),
+    '医薬品': ('y_*', None),
+}
+
+
+def merged(data, name, legacy=False, problems=None, drift=None):
+    """医保 records followed by 労災 records."""
+    main, rousai = SOURCES[name]
+    files = csv_files(data, main, legacy)
+    extra = csv_files(data, rousai, legacy) if rousai else []
+    if legacy:
+        records = upsert(name, files + extra, legacy=True)
+    else:
+        records = upsert(name, files, problems=problems, drift=drift)
+        # 労災 files are always complete lists, although they are plain CSV.
+        records.update(upsert(name, extra, full=lambda path: True, problems=problems))
+    return _ordered(records.values(), FIELDS[name])
+
+
+def load(data, legacy=False, price_files=None, subsidy_files=None, problems=None, drift=None):
     """Read everything in DATA/ and return {master name: records}.
 
+    legacy=True reads only DATA/ itself and repeats the 4D import exactly.
     price_files and subsidy_files override the default order, which only
     affects the ID numbers.
     """
     data = Path(data)
-    generic = sorted(data.glob('ippanmeishohoumaster_*.xlsx'))
+    generic = newest(data, 'ippanmeishohoumaster_*.xlsx', legacy)
     if len(generic) != 1:
         raise ValueError(f'一般名処方: expected one file, found {[f.name for f in generic]}')
-    prices = price_files or sorted(data.glob('tp*.xlsx'))
+    prices = price_files or newest(data, 'tp*.xlsx', legacy)
     subsidies = subsidy_files or sorted((data / '地方公費').glob('*.xlsx'), key=_prefecture)
-    result = {
-        'コメント': upsert('コメント', csv_files(data, 'c_*') + csv_files(data, 'rezept-master-06*')),
-        '傷病名': replace('傷病名', csv_files(data, 'b_*')),
-        '修飾語': replace('修飾語', csv_files(data, 'z_*')),
-        '診療行為': upsert('診療行為', csv_files(data, 's_*') + csv_files(data, 'rezept-master-01*'), fix_end_date),
-        '特定器材': upsert('特定器材', csv_files(data, 't_*') + csv_files(data, 'rezept-master-03*'), fix_end_date),
-        '医薬品': join_medicines(upsert('医薬品', csv_files(data, 'y_*'), fix_end_date),
-                              *generic_names(generic[0]), price_list(prices)),
-        '地方公費': local_subsidies(subsidies),
-        '単位': [{'単位コード': c, '内容': n} for c, n in columns.単位],
-    }
+    result = {name: merged(data, name, legacy, problems, drift) for name in SOURCES}
+    join_medicines(result['医薬品'], *generic_names(generic[0]), price_list(prices))
+    result['傷病名'] = replace('傷病名', csv_files(data, 'b_*', legacy), legacy, problems)
+    result['修飾語'] = replace('修飾語', csv_files(data, 'z_*', legacy), legacy, problems)
+    result['地方公費'] = local_subsidies(subsidies)
+    result['単位'] = [{'単位コード': c, '内容': n} for c, n in columns.単位]
     for name, records in result.items():
         if not records:
             raise ValueError(f'{name}: no records')
     return result
+
+
+def official(data, name):
+    """(file, keys, 労災 file, keys) of the newest complete lists."""
+    main, rousai = SOURCES[name]
+    out = []
+    for pattern, full in ((main, is_full), (rousai, lambda p: True)):
+        files = [p for p in csv_files(data, pattern) if full(p)] if pattern else []
+        if files:
+            rows = read_csv(files[-1])
+            out.append((files[-1], {tuple(r[2:5]) if name == 'コメント' else r[2] for r in rows}))
+    return out

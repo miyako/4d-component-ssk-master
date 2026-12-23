@@ -1,5 +1,7 @@
 """Assemble the nine release assets."""
+import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import kisai, masters, rvlb
@@ -28,12 +30,14 @@ def container(name, records, extra=None):
             '_dataFolder': rvlb.RESOURCES_FOLDER, **(extra or {}), rvlb.NATIVE: rvlb.EXPORT_CLASS}
 
 
-def build(data, continuations=False, **options):
+def build(data, legacy=False, **options):
     """Return ({master name: container}, problems)."""
     data = Path(data)
-    records = masters.load(data, **options)
-    items, index, problems = kisai.build(
-        data / '記載事項等', records['診療行為'], records['特定器材'], records['コメント'], continuations)
+    problems = []
+    records = masters.load(data, legacy, problems=problems, **options)
+    items, index, missing = kisai.build(
+        data / '記載事項等', records['診療行為'], records['特定器材'], records['コメント'], legacy)
+    problems += ['記載事項等 ' + m for m in missing]
     if not items or not index:
         raise ValueError('記載事項等: no records')
     result = {name: container(name, rows) for name, rows in records.items()}
@@ -50,10 +54,35 @@ def write_zip(path, name, blob):
         z.writestr(info, blob)
 
 
+def verify_zip(path, name, blob, count):
+    """Read a finished zip back and make sure that it holds the data."""
+    with zipfile.ZipFile(path) as z:
+        if z.namelist() != [name + '.data'] or z.read(name + '.data') != blob:
+            raise ValueError(f'{path.name}: the zip does not contain the data that was written')
+    box = rvlb.loads(blob)
+    if box['dataClassName'] != name or len(box[name]) != count or not count:
+        raise ValueError(f'{path.name}: expected {count} {name} records, found {len(box[name])}')
+
+
 def write(result, out):
+    """Write and verify all nine zips, then move them to out together."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out, prefix='.building-') as tmp:
+        def one(item):
+            number, name = item
+            path, count = Path(tmp) / f'data.{number}.zip', len(result[name][name])
+            blob = rvlb.dumps(result[name])
+            write_zip(path, name, blob)
+            verify_zip(path, name, blob, count)
+            return path, name, count
+        with ThreadPoolExecutor(4) as pool:  # LZMA is slow and releases the GIL
+            done = list(pool.map(one, ASSETS.items()))
+        return [(path.replace(out / path.name), name, count) for path, name, count in done]
+
+
+def install(zips, resources):
+    """Unpack the nine zips into a component's Resources folder."""
     for number, name in ASSETS.items():
-        path = out / f'data.{number}.zip'
-        write_zip(path, name, rvlb.dumps(result[name]))
-        yield path, name, len(result[name][name])
+        with zipfile.ZipFile(Path(zips) / f'data.{number}.zip') as z:
+            (Path(resources) / f'{name}.data').write_bytes(z.read(name + '.data'))

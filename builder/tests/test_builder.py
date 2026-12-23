@@ -1,5 +1,6 @@
 import hashlib
 import io
+import shutil
 import subprocess
 import tarfile
 import tempfile
@@ -7,7 +8,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from ssk import build, kisai, masters, rvlb
+from ssk import build, checks, kisai, masters, reconcile, rvlb
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -48,36 +49,121 @@ class ReleasedData(unittest.TestCase):
             'price_files': [next(data.glob(f'tp*_{n}.xlsx')) for n in PRICE_ORDER],
             'subsidy_files': sorted((data / '地方公費').glob('*.xlsx'),
                                     key=lambda p: SUBSIDY_ORDER.index(masters._prefecture(p)))}
-        cls.data = data
-        cls.old, _ = build.build(data, fix_end_date=False, **cls.options)
-        cls.new, _ = build.build(data, **cls.options)
+        cls.built, _ = build.build(data, legacy=True, **cls.options)
 
     def test_identical_to_the_release(self):
         for name, digest in RELEASED.items():
             with self.subTest(name):
-                self.assertEqual(hashlib.sha256(rvlb.dumps(self.old[name])).hexdigest(), digest)
+                self.assertEqual(hashlib.sha256(rvlb.dumps(self.built[name])).hexdigest(), digest)
 
-    def test_end_date_fix_changes_nothing_else(self):
-        edited_later = []
-        for name in build.ASSETS.values():
-            if name == '記載事項等':  # embeds copies of the records compared here
-                continue
-            for old, new in zip(self.old[name][name], self.new[name][name], strict=True):
-                if old != new:
-                    # 18 診療行為 ended on 2024-05-31 and were edited afterwards by a
-                    # 差分 that left the date blank, so they are 変更区分 5.
-                    if old['項目']['変更区分'] not in masters.ENDED:
-                        edited_later.append((old['項目']['変更区分'], new['項目']['廃止年月日']))
-                    end = {'廃止年月日': new['項目']['廃止年月日']}
-                    self.assertEqual({**old, '項目': {**old['項目'], **end}}, new)
-        self.assertEqual(edited_later, [('5', '20240531')] * 18)
 
-    def test_ended_records_have_an_end_date(self):
-        for name, allowed in (('医薬品', 0), ('特定器材', 0), ('診療行為', 8)):
-            open_ended = [r for r in self.new[name][name] if r['項目']['変更区分'] in masters.ENDED
-                          and r['項目']['廃止年月日'] == '99999999']
+class CurrentData(unittest.TestCase):
+    """The data in this checkout against the newest official 全件 files."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = ROOT / 'DATA'
+        cls.result, cls.problems = build.build(cls.data)
+
+    def test_matches_the_official_files(self):
+        self.assertEqual(reconcile.mismatches(self.data, self.result), [])
+
+    def test_damage_is_found(self):
+        name = '特定器材'
+        good = self.result[name][name]
+        i = next(i for i, r in enumerate(good) if r['項目']['変更区分'] in masters.ACTIVE)
+        ended = next(r for r in good if r['項目']['変更区分'] in masters.ENDED)
+
+        def changed(record, **values):
+            return {**record, '項目': {**record['項目'], **values}}
+        cases = {
+            'lost record': good[:i] + good[i + 1:],
+            'wrong price': [*good[:i], {**good[i], '新又は現金額': {**good[i]['新又は現金額'], '新又は現金額': '1.00'}},
+                            *good[i + 1:]],
+            'ended too early': [*good[:i], changed(good[i], 変更区分='9'), *good[i + 1:]],
+            'still active': [changed(r, 変更区分='5') if r is ended else r for r in good],
+            'duplicate': [*good, good[i]]}
+        self.assertEqual(reconcile.compare(self.data, name, good), [])
+        for case, records in cases.items():
+            with self.subTest(case):
+                self.assertEqual(len(reconcile.compare(self.data, name, records)), 1)
+
+    def test_checks_pass(self):
+        self.assertEqual(checks.links(self.result), [])
+        self.assertEqual(checks.jumps(self.result, ROOT / 'builder' / 'counts.json'), [])
+
+    def test_broken_link_is_found(self):
+        box = self.result['医薬品']
+        record = {**box['医薬品'][0], '単位': {**box['医薬品'][0]['単位'], 'コード': '999'}}
+        damaged = {**self.result, '医薬品': {**box, '医薬品': [record]}}
+        self.assertEqual(len(checks.links(damaged)), 1)
+
+    def test_count_jumps_are_found(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            baseline = Path(tmp) / 'counts.json'
+            self.assertEqual(len(checks.jumps(self.result, baseline)), 1)  # no baseline yet
+            checks.accept(self.result, baseline)
+            self.assertEqual(checks.jumps(self.result, baseline), [])
+
+            def without(name, n):
+                box = self.result[name]
+                return {**self.result, name: {**box, name: box[name][n:]}}
+            self.assertEqual(len(checks.jumps(without('単位', 1), baseline)), 1)
+            # lost records, all records and active records
+            self.assertEqual(len(checks.jumps(without('地方公費', 1000), baseline)), 3)
+            kisai_box = {**self.result['記載事項等'], '記載事項等': [], '診療行為コード': {}}
+            self.assertEqual(len(checks.jumps({**self.result, '記載事項等': kisai_box}, baseline)), 2)
+
+    def test_no_active_record_has_an_end_date(self):
+        for name in masters.END_DATE:
             with self.subTest(name):
-                self.assertLessEqual(len(open_ended), allowed)
+                self.assertEqual([r[name + 'コード'] for r in self.result[name][name]
+                                  if r['項目']['変更区分'] in masters.ACTIVE
+                                  and r['項目']['廃止年月日'] != '99999999'], [])
+
+    def test_codes_and_references_resolve(self):
+        for name, box in self.result.items():
+            for code, ref in box['code'].items():
+                record = box[name][int(ref.path.rsplit('/', 1)[1])]
+                self.assertEqual(build.code_of(name, record), code)
+
+    def test_kisai_includes_continuation_rows(self):
+        first = self.result['記載事項等']['記載事項等'][0]
+        self.assertEqual(first['診療行為名称'], '初診料')
+        self.assertEqual(len(first['記載事項']), 4)
+
+
+class Layout(unittest.TestCase):
+    """Damage one source file at a time in a copy of the newest series."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.data = Path(tmp.name)
+        (cls.data / 'r08').mkdir()
+        for pattern in ('t_*.csv', 't_*.zip', 'z_*', 'b_*', 'rezept-*', 'tp*_03.xlsx', 'ippan*',
+                        's_ALL*', 's_20261201*', 'y_ALL20261214*', 'c_ALL*'):
+            for p in (ROOT / 'DATA' / 'r08').glob(pattern):
+                shutil.copy(p, cls.data / 'r08')
+
+    def test_current_files_pass(self):
+        self.assertEqual(checks.layout(self.data), [])
+
+    def test_damage_is_found(self):
+        path = self.data / 'r08' / 't_20261130.csv'
+        good = path.read_bytes()
+        self.addCleanup(path.write_bytes, good)
+        first, rest = good.split(b'\r\n', 1)
+        cells = first.split(b',')
+
+        def cell(i, value):
+            return b','.join([*cells[:i], value, *cells[i + 1:]])
+        for case, line in {'extra column': first + b',0', 'data in an unused column': cell(33, b'7'),
+                           'other master': cell(1, b'S'), 'bad code': cell(2, b'12')}.items():
+            path.write_bytes(line + b'\r\n' + rest)
+            with self.subTest(case):
+                self.assertEqual(len(checks.layout(self.data)), 1)
 
 
 class Format(unittest.TestCase):
@@ -93,13 +179,15 @@ class Format(unittest.TestCase):
 
 
 class Merge(unittest.TestCase):
-    def upsert(self, *files):
+    def upsert(self, *files, full=(), drift=None):
+        """Import the files in order; the indexes in full are 全件 files."""
         with tempfile.TemporaryDirectory() as tmp:
             paths = []
             for i, rows in enumerate(files):
                 paths.append(Path(tmp) / f't_2024010{i + 1}.csv')
                 paths[-1].write_bytes('\r\n'.join(','.join(r) for r in rows).encode('cp932'))
-            return masters.upsert('特定器材', paths)
+            whole = {paths[i] for i in full}
+            return list(masters.upsert('特定器材', paths, full=whole.__contains__, drift=drift).values())
 
     @staticmethod
     def row(change, code, name='', end='99999999'):
@@ -119,6 +207,25 @@ class Merge(unittest.TestCase):
 
     def test_ending_an_unknown_record_is_ignored(self):
         self.assertEqual(self.upsert([self.row('9', '1')]), [])
+
+    def test_full_file_overwrites_blanks_and_ends_what_it_omits(self):
+        kept, gone = self.upsert([self.row('3', '1', '旧'), self.row('3', '2', '名称')],
+                                 [self.row('0', '1', '')], full=[1])
+        self.assertEqual(kept['特定器材名・規格名']['漢字名称'], '')
+        self.assertEqual((gone['項目']['変更区分'], gone['特定器材名・規格名']['漢字名称']), ('9', '名称'))
+
+    def test_drift_lists_what_the_patches_missed(self):
+        drift = []
+        self.upsert([self.row('3', '1', '旧'), self.row('3', '2')],
+                    [self.row('0', '1', '新'), self.row('0', '3')], full=[1], drift=drift)
+        entry, = drift
+        self.assertEqual((entry['missing'], entry['extra'], list(entry['fields'].values())), (['3'], ['2'], [1]))
+
+    def test_unlisted_record_takes_the_transition_date(self):
+        limited = self.row('3', '2')
+        limited[28] = '20240331'
+        _, gone = self.upsert([self.row('3', '1'), limited], [self.row('0', '1')], full=[1])
+        self.assertEqual(gone['項目']['廃止年月日'], '20240331')
 
     def test_unknown_change_type_stops(self):
         with self.assertRaises(ValueError):
@@ -146,6 +253,19 @@ class Zip(unittest.TestCase):
             with zipfile.ZipFile(a) as z:
                 info, = z.infolist()
                 self.assertEqual((info.filename, info.compress_type), ('単位.data', zipfile.ZIP_LZMA))
+
+    def test_verify_rejects_other_or_empty_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'a.zip'
+            blob = rvlb.dumps(build.container('単位', [{'単位コード': '1', '内容': '分'}]))
+            empty = rvlb.dumps(build.container('単位', []))
+            build.write_zip(p, '単位', blob)
+            build.verify_zip(p, '単位', blob, 1)
+            with self.assertRaises(ValueError):
+                build.verify_zip(p, '単位', empty, 0)
+            build.write_zip(p, '単位', empty)
+            with self.assertRaises(ValueError):
+                build.verify_zip(p, '単位', empty, 0)
 
 
 if __name__ == '__main__':
