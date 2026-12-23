@@ -1,5 +1,5 @@
 name: Get tool4d for Linux
-description: Download the tool4d named in package.json, for an Ubuntu runner
+description: Download the tool4d named in package.json, for an ubuntu-24.04 runner
 outputs:
   path:
     description: path of the tool4d executable
@@ -7,6 +7,9 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: get the libraries tool4d needs
+      shell: bash
+      run: sudo apt-get update -q && sudo apt-get install -qy libfreeimage3 libc++1 libc++abi1 libunwind-18
     - name: get tool4d
       id: get
       shell: bash
