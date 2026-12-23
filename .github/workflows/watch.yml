@@ -1,0 +1,50 @@
+name: Watch
+
+# Look for new official master files every day and open a pull request.
+
+on:
+  schedule:
+    - cron: '30 9 * * *' # 18:30 in Japan
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency: watch
+
+jobs:
+
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: watch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          builder/watch.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: full report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: ${{ runner.temp }}/watch/full.md
+          if-no-files-found: ignore
