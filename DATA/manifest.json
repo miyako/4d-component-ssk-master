@@ -6,6 +6,18 @@
   "sha256": "3b0e31b9dee94bbeda4b959226e56639c603908735c1d31ec04d72f46e552249",
   "rows": 28510
  },
+ "beppyo1-001732129.xlsx": {
+  "url": "https://www.mhlw.go.jp/content/12400000/001732129.xlsx",
+  "modified": "Fri, 31 Jul 2026 08:51:29 GMT",
+  "size": 341232,
+  "sha256": "7bd26e05064d48b2a54fc2a241f7825d28980b378971cb8d30bbba845a3dcb69"
+ },
+ "beppyo4-001707272.xlsx": {
+  "url": "https://www.mhlw.go.jp/content/12400000/001707272.xlsx",
+  "modified": "Tue, 02 Jun 2026 08:37:03 GMT",
+  "size": 41630,
+  "sha256": "8cdfbfd8ffe5ea5bfd3641ea92db55fc6def58d617625f977b4833463086b804"
+ },
  "c_20260417.csv": {
   "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260417.csv",
   "modified": "Fri, 17 Apr 2026 06:02:45 GMT",
@@ -96,6 +108,13 @@
   "size": 155423,
   "sha256": "db69ef0bed1d90c31145482eb797a0b40f6d2f4fbabb2e91d5b41fb5b3c3008d",
   "rows": 4509
+ },
+ "ck_ALL_20261112.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/ck_ALL_20261112.zip",
+  "modified": "Thu, 12 Nov 2026 02:32:46 GMT",
+  "size": 260019,
+  "sha256": "9b3e66e6389985f43143fdf4bec17a4c0ab2e4288923f0315063795438e53937",
+  "rows": 18281
  },
  "ippanmeishohoumaster_261204.xlsx": {
   "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/dl/ippanmeishohoumaster_261204.xlsx",

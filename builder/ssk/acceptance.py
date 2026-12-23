@@ -46,6 +46,10 @@ def questions(boxes):
         for kind in sorted(set(kinds)):
             request['query'].append({'master': name, 'where': '項目.変更区分 === :1', 'value': kind})
             expected['query'].append(kinds.count(kind))
+    index = boxes['記載事項等']['診療行為コード']
+    for code in list(index)[::len(index) // 8]:
+        request['query'].append({'master': '記載事項等', 'where': '診療行為コード = :1', 'value': f'@{code}@'})
+        expected['query'].append(len(index[code]))
     request['get'].append({'master': '診療行為', 'code': '000000000'})
     expected['get'].append(None)
     expected['kisai'] = boxes['記載事項等']['記載事項等'][0]

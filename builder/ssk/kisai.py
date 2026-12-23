@@ -1,4 +1,7 @@
-"""記載事項等: link 別表Ⅰ to 診療行為 and コメント (port of _Export.setup_k)."""
+"""記載事項等 as in release 0.1.62: match 別表Ⅰ to 診療行為 by name (port of _Export.setup_k).
+
+Only the test against that release still builds this; see comment_links.py.
+"""
 import json
 import re
 import unicodedata
@@ -99,41 +102,34 @@ class Linker:
         return self.medical.get(code)
 
 
-def build(folder, 診療行為, 特定器材, コメント, legacy=False):
+def build(folder, 診療行為, 特定器材, コメント):
     """Return (記載事項等, {診療行為コード: [index into 記載事項等]}, problems).
 
     Rows marked "*" in column F or G continue the item above. The 4D version
-    read the marks but skipped those rows; legacy=True does the same.
+    skipped them, and so does this.
     """
     files = sorted([*folder.glob('記載事項等*.xlsx'), *folder.glob('摘要欄への記載事項等一覧*.xlsx')])
     if len(files) != 1:
         raise ValueError(f'記載事項等: expected one file, found {[f.name for f in files]}')
     linker = Linker(folder, 診療行為, 特定器材, コメント)
-    items, problems, codes, steps, item = [], [], [], None, None
+    items, problems = [], []
 
     for n, r in enumerate(xlsx.read(files[0])[0][1:], 2):
         if not any(r):
             continue
-        same_comment = '*' in fold(r[6])             # G: 前のコメントのつづき
-        same_item = same_comment or '*' in fold(r[5])  # F: 前の事項の条件のつづき
-        if same_item and legacy:
+        if '*' in fold(r[5]) or '*' in fold(r[6]):
             continue
-        if not same_item:
-            name = clean_name(r[2])
-            codes = linker.codes(name)
-            item = {'項番': r[0], '区分': r[1], '診療行為名称等': r[2], '診療行為名称': name, '記載事項': []}
-            if codes:
-                items.append(item)
-            else:
-                problems.append(f'row {n}: no 診療行為 matches {name!r}')
+        name = clean_name(r[2])
+        codes = linker.codes(name)
         if not codes:
+            problems.append(f'row {n}: no 診療行為 matches {name!r}')
             continue
-        if not same_comment:
-            m = re.search(r'^（(.*)場合等?）$\s*([\s\S]*)', r[3], re.M)
-            entry = {'qualifier': m[1], 'message': m[2]} if m else {'message': r[3]}
-            steps = entry['steps'] = []
-            item['記載事項'].append(entry)
-            item['診療行為コード'] = ','.join(codes)
+        m = re.search(r'^（(.*)場合等?）$\s*([\s\S]*)', r[3], re.M)
+        entry = {'qualifier': m[1], 'message': m[2]} if m else {'message': r[3]}
+        steps = entry['steps'] = []
+        item = {'項番': r[0], '区分': r[1], '診療行為名称等': r[2], '診療行為名称': name, '記載事項': [entry],
+                '診療行為コード': ','.join(codes)}
+        items.append(item)
         choices = []
         steps.append(choices)
         kind = fold(r[4])

@@ -130,7 +130,10 @@ def report(before, after, baseline):
     except Exception as e:  # any damaged or unexpected file; the reader needs to know which
         return (lambda limit: render(file_lines, [f'{type(e).__name__}: {e}'], {}, 0, limit)), True, None
     changes = {n: compare(n, old, new) for n in new if n != '記載事項等'}
-    items = [{r['項番']: dict(flat(r)) for r in box['記載事項等']['記載事項等']} for box in (old, new)]
+    items = [{}, {}]
+    for seen, box in zip(items, (old, new)):
+        for r in box['記載事項等']['記載事項等']:
+            seen.setdefault((r['別表'], r['項番']), []).append(dict(flat(r)))
     kisai = sum(items[0].get(k) != items[1].get(k) for k in {**items[0], **items[1]})
     return (lambda limit: render(file_lines, found, changes, kisai, limit)), bool(found), new
 

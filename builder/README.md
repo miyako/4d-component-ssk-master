@@ -12,7 +12,7 @@ Nothing is written unless all of these pass; otherwise the build lists the probl
 
 - **Official files**: active records equal the newest 全件 files, field by field.
 - **Layout**: the files of the newest series have the expected columns, codes and Excel headers, and no data in a column that is not imported.
-- **Links**: 単位, 注加算診療行為コード and 移行先コード point to existing records.
+- **Links**: 単位, 注加算診療行為コード and 移行先コード point to existing records. 記載事項等 links every code to exactly the comments in the official コメント関連テーブル.
 - **Counts**: no master loses records, and none changes by more than 10% from `counts.json`. After a revision, check the new numbers and run with `--accept-counts`.
 - **Zips**: each one is read back and compared before all nine are moved to `dist/`.
 
@@ -50,7 +50,7 @@ Things to know:
 - "Allow GitHub Actions to create and approve pull requests" must be on (repository Settings → Actions → General). While it is off, the watcher opens an issue with a link instead.
 - If a page changes its layout, or a new fiscal year or series starts, the watcher opens an issue. A new series needs new addresses in `ssk/watch.py` and a new folder.
 - A pull request closed without merging comes back the next day. To ignore a file for good, add `"skipped": "reason"` to its entry in `DATA/manifest.json` on `main`.
-- 地方公費 and 記載事項等 are not watched.
+- 地方公費 is not watched.
 
 To look for new files on your own computer (`--check` only lists them):
 
@@ -79,13 +79,31 @@ The series are kept apart because they overlap: both have an `s_20260501.csv`. �
 - Records that a 全件 file drops are kept and marked 変更区分 9, including 傷病名 and 修飾語.
 - 診療行為 has the six items added in 令和8年 (物価対応料区分 to 外科医療確保特別加算).
 - 傷病名 変更年月日 is read from its own column. The 4D import read 廃止年月日 twice.
-- 記載事項等 is filled again and includes the continuation rows marked `*`.
+- 記載事項等 is filled again, from other sources (see below).
 - `ID` numbers follow the file order used here, so they differ from earlier releases.
+
+## 記載事項等
+
+| Source in `DATA/r08/` | Used for |
+|---|---|
+| `ck_ALL_*.zip`, コメント関連テーブル | which 診療行為 or 特定器材 takes which コメント |
+| `beppyo1-*.xlsx`, 別表Ⅰ (医科) | instructions for 診療行為 |
+| `beppyo4-*.xlsx`, 別表Ⅳ | instructions for 特定器材 |
+
+The table and the workbooks share the same 項番, so nothing is matched by name. The workbooks are saved under their official number, e.g. `001732129.xlsx`.
+
+- Each 枝番 of the table is one element of `steps`. `条件` has one object for each step: 枝番, 条件区分, 非算定理由コメント, 入外区分, 算定回数 and 変更年月日 (when it starts to apply, which can be in the future).
+- `別表` is new: `Ⅰ` or `Ⅳ`. 項番 is unique only within a 別表.
+- An item appears more than once when its 診療行為 do not all take the same comments.
+- What the workbook marks 紙レセのみ記載 is left out, such as 算定日. Electronic claims do not need it.
+- 199999999 (診療行為 not specified), 819999999 (選定療養) and 811999999 (一部保険外療養) are codes from the table, not records in a master.
+
+`DATA/記載事項等/` and `ssk/kisai.py` match by name, as the 4D export did. Only the test against release 0.1.62 uses them.
 
 ## Known gaps
 
 - 地方公費: in `17. 石川県.xlsx` and `27. 大阪府.xlsx` the values are one row lower than their labels from 年齢 onwards, so 点数単価 holds an age, and so on. They are imported as they are.
-- 記載事項等 still uses the 2022 workbook and matches by name.
+- 記載事項等: 別表Ⅱ (医薬品), Ⅲ (検査値), 歯科, 調剤 and 訪問看護 are not imported.
 
 ## Files
 
@@ -94,7 +112,8 @@ The series are kept apart because they overlap: both have an `s_20260501.csv`. �
 | `ssk/rvlb.py` | 4D `VARIABLE TO BLOB` format, read and write |
 | `ssk/masters.py` | CSV and Excel import, 差分 merge, 医薬品 joins |
 | `ssk/columns.py` | CSV column of each field |
-| `ssk/kisai.py`, `ssk/kisai_rules.py` | 記載事項等 name matching |
+| `ssk/comment_links.py` | 記載事項等 |
+| `ssk/kisai.py`, `ssk/kisai_rules.py` | 記載事項等 as in release 0.1.62 |
 | `ssk/reconcile.py` | comparison with the official 全件 files |
 | `ssk/checks.py` | all other checks |
 | `ssk/acceptance.py`, `acceptance/` | test in 4D |

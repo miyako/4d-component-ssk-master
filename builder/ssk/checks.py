@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import columns, masters, reconcile, xlsx
+from . import columns, comment_links, masters, reconcile, xlsx
 
 # Columns per row, マスター種別 (医保, 労災) and code format of each CSV master.
 LAYOUT = {
@@ -56,6 +56,18 @@ def layout(data):
         sheets = xlsx.read(path)
         if len(sheets) < 2 or list(sheets[0][2]) != GENERIC_HEADER or list(sheets[1][2][:11]) != SPECIAL_HEADER:
             found.append(f'{path.name}: the sheets or header rows have changed')
+    for path in masters.newest(data, comment_links.TABLE)[-1:]:
+        rows = masters.read_csv(path)
+        if bad := next((r for r in rows if len(r) != 30 or r[0] not in masters.ACTIVE | masters.ENDED
+                        or not re.fullmatch(r'\d{9}', r[5]) or not re.fullmatch(r'\d{9}', r[8])), None):
+            found.append(f'{path.name}: unexpected row: {bad[:9]}')
+        elif any(any(r[18:]) for r in rows):
+            found.append(f'{path.name}: data in columns that were unused')
+    for kind, sheet in comment_links.SHEETS.items():
+        for path in masters.newest(data, sheet.pattern):
+            head, header = xlsx.read(path)[0][1], comment_links.HEADERS[kind]
+            if [re.sub(r'\s', '', c) for c in head[:len(header)]] != header:
+                found.append(f'{path.name}: the header row has changed')
     return found
 
 
@@ -77,6 +89,15 @@ def links(result):
             check('診療行為', r, r['項目']['年齢加算' + i]['注加算診療行為コード'], '診療行為')
     for r in result['傷病名']['傷病名']:
         check('傷病名', r, r['項目']['移行先コード'], '傷病名')
+    ended = {code for name in ('診療行為', '特定器材', 'コメント') for code, ref in result[name]['code'].items()
+             if result[name][name][int(ref.path.rsplit('/', 1)[1])]['項目']['変更区分'] in masters.ENDED}
+    for code in result['記載事項等']['診療行為コード']:
+        if code in ended or code not in comment_links.UNSPECIFIED and not any(
+                code in result[name]['code'] for name in comment_links.TARGETS.values()):
+            found.append(f'記載事項等: {code} has ended or does not exist')
+    used = {comment_links.comment_code(c) for item in result['記載事項等']['記載事項等'] for e in item['記載事項']
+            for step in e['steps'] for c in step if 'コメントコード' in c}
+    found += [f'記載事項等: コメント {code} has ended' for code in sorted(used & ended)]
     return found
 
 
@@ -118,4 +139,6 @@ def accept(result, baseline):
 
 def run(data, result, baseline):
     """Return every reason not to release."""
-    return layout(data) + links(result) + reconcile.mismatches(data, result) + jumps(result, baseline)
+    rows = masters.read_csv(masters.newest(data, comment_links.TABLE)[-1])
+    return (layout(data) + links(result) + reconcile.mismatches(data, result)
+            + comment_links.mismatches(rows, result['記載事項等']) + jumps(result, baseline))

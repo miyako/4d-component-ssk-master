@@ -7,8 +7,9 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
-from ssk import build, checks, kisai, masters, reconcile, rvlb
+from ssk import build, checks, comment_links, kisai, masters, reconcile, rvlb
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -127,10 +128,14 @@ class CurrentData(unittest.TestCase):
                 record = box[name][int(ref.path.rsplit('/', 1)[1])]
                 self.assertEqual(build.code_of(name, record), code)
 
-    def test_kisai_includes_continuation_rows(self):
-        first = self.result['記載事項等']['記載事項等'][0]
-        self.assertEqual(first['診療行為名称'], '初診料')
-        self.assertEqual(len(first['記載事項']), 4)
+    def test_comments_match_the_official_table(self):
+        rows = masters.read_csv(masters.newest(self.data, comment_links.TABLE)[-1])
+        box = self.result['記載事項等']
+        self.assertEqual(comment_links.mismatches(rows, box), [])
+        code = next(iter(box['診療行為コード']))
+        fewer = {**box, '診療行為コード': {k: v for k, v in box['診療行為コード'].items() if k != code}}
+        self.assertTrue(comment_links.mismatches(rows, fewer))
+        self.assertTrue(comment_links.mismatches(rows[1:], box))
 
 
 class Layout(unittest.TestCase):
@@ -143,7 +148,7 @@ class Layout(unittest.TestCase):
         cls.data = Path(tmp.name)
         (cls.data / 'r08').mkdir()
         for pattern in ('t_*.csv', 't_*.zip', 'z_*', 'b_*', 'rezept-*', 'tp*_03.xlsx', 'ippan*',
-                        's_ALL*', 's_20261201*', 'y_ALL20261214*', 'c_ALL*'):
+                        's_ALL*', 's_20261201*', 'y_ALL20261214*', 'c_ALL*', 'ck_*', 'beppyo*'):
             for p in (ROOT / 'DATA' / 'r08').glob(pattern):
                 shutil.copy(p, cls.data / 'r08')
 
@@ -234,6 +239,45 @@ class Merge(unittest.TestCase):
     def test_number_like_4d(self):
         for text, value in (('', 0), ('1,234.5', 1234.5), ('65-999', 65), ('本人', 0), ('-3', -3)):
             self.assertEqual(masters.number(text), value)
+
+
+class CommentLinks(unittest.TestCase):
+    """Two 診療行為 of one 項番: the second one takes an extra comment."""
+
+    @staticmethod
+    def row(kind, item, branch, code, comment, change='0', condition='01'):
+        row = [''] * 30
+        row[0], row[1], row[2], row[4], row[5], row[8] = change, kind, item, branch, code, comment
+        row[11], row[13:17] = '20260601', [condition, '0', '0', '000']
+        return row
+
+    def build(self, *rows):
+        comments = [{'コメントコード': {'区分': '8', 'パターン': '20', '番号': str(i)}} for i in range(1, 5)]
+        items = {'1': comment_links.Item('1', 'A000', '初診料', [
+            comment_links.Entry('（甲の場合）\n選択すること。', ['820000002', '820000001']),
+            comment_links.Entry('乙を記載すること。', ['820000003'])])}
+        with mock.patch.object(comment_links, 'read_items', lambda path, sheet: dict(items) if path else {}):
+            return comment_links.build(rows, {'1': True, '8': None}, comments)
+
+    def test_each_code_gets_its_own_comments(self):
+        both = [self.row('1', '0001', '01', c, k) for k in ('820000001', '820000002') for c in 'ab']
+        items, index, problems = self.build(*both, self.row('1', '0001', '02', 'b', '820000003'),
+                                            self.row('1', '0001', '02', 'a', '820000003', change='9'))
+        self.assertEqual((index, problems), ({'a': [0], 'b': [1]}, []))
+        self.assertEqual([len(i['記載事項']) for i in items], [1, 2])
+        first = items[0]['記載事項'][0]
+        self.assertEqual((first['qualifier'], first['message']), ('甲の', '選択すること。'))
+        self.assertEqual([[c['コメントコード']['番号'] for c in s] for s in first['steps']], [['2', '1']])
+        self.assertEqual(first['条件'][0]['条件区分'], '01')
+
+    def test_comment_without_instruction_is_kept_and_reported(self):
+        items, _, problems = self.build(self.row('1', '0009', '00', 'a', '820000004'))
+        self.assertEqual(len(items[0]['記載事項'][0]['steps']), 1)
+        self.assertEqual(len(problems), 3)
+
+    def test_unknown_comment_stops(self):
+        with self.assertRaises(ValueError):
+            self.build(self.row('1', '0001', '01', 'a', '820000009'))
 
 
 class Names(unittest.TestCase):

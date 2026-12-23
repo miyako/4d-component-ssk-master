@@ -4,7 +4,7 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import kisai, masters, rvlb
+from . import comment_links, kisai, masters, rvlb
 
 # Asset number -> master, as published in the GitHub releases.
 ASSETS = {1: 'コメント', 2: '医薬品', 3: '記載事項等', 4: '修飾語', 5: '傷病名',
@@ -35,8 +35,13 @@ def build(data, legacy=False, **options):
     data = Path(data)
     problems = []
     records = masters.load(data, legacy, problems=problems, **options)
-    items, index, missing = kisai.build(
-        data / '記載事項等', records['診療行為'], records['特定器材'], records['コメント'], legacy)
+    if legacy:
+        items, index, missing = kisai.build(
+            data / '記載事項等', records['診療行為'], records['特定器材'], records['コメント'])
+    else:
+        workbooks = {kind: masters.newest(data, sheet.pattern)[-1] for kind, sheet in comment_links.SHEETS.items()}
+        items, index, missing = comment_links.build(
+            masters.read_csv(masters.newest(data, comment_links.TABLE)[-1]), workbooks, records['コメント'])
     problems += ['記載事項等 ' + m for m in missing]
     if not items or not index:
         raise ValueError('記載事項等: no records')

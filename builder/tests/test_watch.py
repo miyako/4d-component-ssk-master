@@ -21,11 +21,15 @@ class Site(watch.Web):
         self.files = {}
         self.fetched = []
         for number, letter in watch.KIHON_PAGES.items():
-            self.kihon(number, f'{letter}_ALL20270101.zip')
+            names = [f'{letter}_ALL20270101.zip'] + ['ck_ALL_20270101.zip'] * (letter == 'c')
+            self.kihon(number, *names)
         self.files[watch.PRICES.format(2026)] = ''.join(
             f'<a href="xls/tp20261215-01_0{i}.xlsx">x</a>' for i in (1, 2, 3)).encode()
         self.files[watch.GENERIC.format(26)] = (
             b'<a href="/x/ippanmeishohoumaster_261204.xlsx">x</a><a href="/x/ippanmeishohoumaster_250814.xlsx">x</a>')
+        self.files[watch.INSTRUCTIONS] = ''.join(
+            f'<a href="/content/{i}.xlsx">{label}［1KB］</a>'
+            for i, label in enumerate(('別表Ⅰ', '別表Ⅱ', '別表Ⅳ', '別表Ⅰ（訪問看護）', '別添（別表１）'))).encode()
         self.rousai('令和6年6月改定版', '令和8年6月改定版')
 
     def kihon(self, number, *names, count=1):
@@ -65,15 +69,15 @@ class Watch(unittest.TestCase):
 
     def test_downloads_once(self):
         messages, alerts = watch.update(self.data, self.site)
-        self.assertEqual((len(messages), alerts), (13, []))
-        self.assertEqual(len(list((self.data / 'r08').iterdir())), 13)
+        self.assertEqual((len(messages), alerts), (16, []))
+        self.assertEqual(len(list((self.data / 'r08').iterdir())), 16)
         self.assertIn('ippanmeishohoumaster_261204.xlsx', watch.load_manifest(self.data))
         self.site.fetched.clear()
         self.assertEqual(watch.update(self.data, self.site), ([], []))
         self.assertFalse([u for u in self.site.fetched if not u.endswith('.html')])
 
     def test_check_only_changes_nothing(self):
-        self.assertEqual(len(watch.update(self.data, self.site, dry_run=True)[0]), 13)
+        self.assertEqual(len(watch.update(self.data, self.site, dry_run=True)[0]), 16)
         self.assertEqual(list(self.data.iterdir()), [])
 
     def test_new_replaced_and_short_files(self):
@@ -88,11 +92,11 @@ class Watch(unittest.TestCase):
         watch.update(self.data, self.site)
         (self.data / 'manifest.json').unlink()
         self.assertEqual(watch.update(self.data, self.site)[0], [])
-        self.assertEqual(len(watch.load_manifest(self.data)), 13)
+        self.assertEqual(len(watch.load_manifest(self.data)), 16)
 
     def test_skipped_file_is_left_alone(self):
         (self.data / 'manifest.json').write_text(json.dumps({'t_ALL20270101.zip': {'skipped': 'x'}}), 'utf-8')
-        self.assertEqual(len(watch.update(self.data, self.site)[0]), 12)
+        self.assertEqual(len(watch.update(self.data, self.site)[0]), 15)
 
     def test_new_price_list_replaces_the_old_one(self):
         watch.update(self.data, self.site)
@@ -102,6 +106,13 @@ class Watch(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in (self.data / 'r08').glob('tp*')),
                          ['tp20261215-01_02.xlsx', 'tp20261215-01_03.xlsx', 'tp20270115-01_01.xlsx'])
 
+    def test_new_comment_table_replaces_the_old_one(self):
+        watch.update(self.data, self.site)
+        self.site.kihon('06', 'c_ALL20270101.zip', 'ck_ALL_20270201.zip', 'ck_ALL_20270101.zip')
+        watch.update(self.data, self.site)
+        self.assertEqual([p.name for p in (self.data / 'r08').glob('c*')].count('ck_ALL_20270201.zip'), 1)
+        self.assertEqual(len(list((self.data / 'r08').glob('ck_*'))), 1)
+
     def test_rousai_uses_the_section_of_this_series(self):
         self.assertEqual([i.url.rsplit('/', 1)[1] for i in watch.rousai(self.site)], ['10.csv', '11.csv', '12.csv'])
 
@@ -110,7 +121,7 @@ class Watch(unittest.TestCase):
         self.site.files[watch.PRICES.format(2027)] = b''
         self.site.rousai('令和8年6月改定版', '令和10年6月改定版')
         messages, alerts = watch.update(self.data, self.site)
-        self.assertEqual((len(messages), len(alerts)), (12, 3))
+        self.assertEqual((len(messages), len(alerts)), (15, 3))
 
     def test_error_page_is_not_saved(self):
         self.site.files[watch.KIHON + 'f/t_20270101.csv'] = b'<html>busy</html>'

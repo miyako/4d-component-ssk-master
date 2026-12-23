@@ -32,6 +32,7 @@ PRICES = 'https://www.mhlw.go.jp/topics/{0}/04/tp{0}0401-01.html'
 GENERIC = 'https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/shohosen_{0:02d}0401.html'
 FISCAL_YEAR = 2026
 ROUSAI = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rezeptsystem/index.html'
+INSTRUCTIONS = 'https://www.mhlw.go.jp/stf/newpage_67729.html'  # 令和8年度診療報酬改定について
 ROUSAI_SECTION = '令和8年6月改定版'
 ROUSAI_FILES = {'労災医科診療行為マスタ': '01', '労災特定器材マスタ': '03', '労災コメントマスタ': '06'}
 
@@ -100,7 +101,7 @@ def _links(page, base):
 
 
 def kihon(web):
-    """基本マスター, one page per master."""
+    """基本マスター, one page per master, and the コメント関連テーブル."""
     items = []
     for number, letter in KIHON_PAGES.items():
         url = f'{KIHON}kihonmasta_{number}.html'
@@ -113,6 +114,12 @@ def kihon(web):
         if not any(i.name.endswith('.zip') for i in found):
             raise PageChanged(f'{url}: no 全件 file for {letter}_')
         items += found
+        if letter == 'c':
+            tables = {link.rsplit('/', 1)[1]: link for link, _, _ in _links(_page(web, url), url)
+                      if re.fullmatch(r'ck_ALL_\d{8}\.zip', link.rsplit('/', 1)[1])}
+            if not tables:
+                raise PageChanged(f'{url}: no コメント関連テーブル')
+            items.append(Item(max(tables), tables[max(tables)]))
     return items
 
 
@@ -137,6 +144,20 @@ def generic(web):
         raise PageChanged(f'{url}: no 一般名処方マスタ')
     link = max(found)[1]
     return [Item(link.rsplit('/', 1)[1], link)]
+
+
+def instructions(web):
+    """別表Ⅰ and 別表Ⅳ of the 記載要領. The file names are numbers, which grow with each correction."""
+    found = {}
+    for link, label, _ in _links(_page(web, INSTRUCTIONS), INSTRUCTIONS):
+        m = re.fullmatch(r'別表([ⅠⅣ])', label.split('［')[0].strip())
+        if m and link.endswith('.xlsx'):
+            found.setdefault(m[1], set()).add(link)
+    if set(found) != {'Ⅰ', 'Ⅳ'} or any(len(links) != 1 for links in found.values()):
+        raise PageChanged(f'{INSTRUCTIONS}: expected one 別表Ⅰ and one 別表Ⅳ, found '
+                          f'{ {k: len(v) for k, v in found.items()} }')
+    return [Item(f'beppyo{digit}-{link.rsplit("/", 1)[1]}', link)
+            for mark, digit in (('Ⅰ', 1), ('Ⅳ', 4)) for link in found[mark]]
 
 
 def rousai(web):
@@ -165,7 +186,7 @@ def rousai(web):
 def discover(web):
     """Return (items, alerts)."""
     items, alerts = [], []
-    for source in (kihon, prices, generic, rousai):
+    for source in (kihon, prices, generic, instructions, rousai):
         try:
             items += source(web)
         except PageChanged as e:
@@ -197,9 +218,12 @@ def rows_in(name, raw):
 
 
 def _superseded(folder, name):
-    """Excel lists are complete, so a new edition replaces the old one."""
-    m = re.fullmatch(r'tp\d{8}(-01_0\d\.xlsx)', name)
-    pattern = 'tp*' + m[1] if m else 'ippanmeishohoumaster_*.xlsx' if name.startswith('ippan') else None
+    """These files are complete and read alone, so a new edition replaces the old one."""
+    pattern = None
+    for shape, others in ((r'tp\d{8}(-01_0\d\.xlsx)', r'tp*\1'), (r'(ippanmeishohoumaster_)\d+\.xlsx', r'\1*.xlsx'),
+                          (r'(beppyo\d-)\d+\.xlsx', r'\1*.xlsx'), (r'(ck_ALL_)\d{8}\.zip', r'\1*.zip')):
+        if m := re.fullmatch(shape, name):
+            pattern = m.expand(others)
     return [p for p in folder.glob(pattern) if p.name != name] if pattern else []
 
 
