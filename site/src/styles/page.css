@@ -20,8 +20,7 @@ a { color: var(--blue); text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; border-radius: 4px; }
 .top, main, footer { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
-.top a { padding: .5rem 0 .5rem 1rem; }
+.top { padding-block: 1.25rem; }
 .name { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
 
 main { display: grid; gap: 3.5rem; padding-block: 1.5rem 4rem; }
@@ -100,8 +99,6 @@ dd { margin: 0; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabu
 .strip li:nth-child(3n) { border-right-width: 0; }
 .strip li:nth-child(n + 7) { border-bottom-width: 0; }
 .strip strong { font-size: 1.05rem; line-height: 1.4; }
-.strip em { display: block; font-style: normal; }
-.strip em + span { font-size: .9rem; font-weight: 500; color: var(--soft); }
 .strip .file, .records { font-size: .85rem; color: var(--soft); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .strip .records { margin-top: auto; }
 

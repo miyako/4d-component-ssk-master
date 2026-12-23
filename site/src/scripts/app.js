@@ -15,7 +15,7 @@ const storage = {
   set(value) { try { localStorage.setItem(SEEN, value); } catch { /* private window */ } },
 };
 
-const local = (iso) => new Date(iso).toLocaleString(say.locale, { dateStyle: say.dates, timeStyle: 'short' });
+const local = (iso) => new Date(iso).toLocaleString('ja-JP', { dateStyle: 'long', timeStyle: 'short' });
 
 function message(text, kind = '') {
   $('message').textContent = text;
