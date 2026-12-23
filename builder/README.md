@@ -58,6 +58,25 @@ To look for new files on your own computer (`--check` only lists them):
 cd builder && python3 -m ssk.watch --check
 ```
 
+## Download page
+
+`site/` is an [Astro](https://astro.build) page for people who do not use GitHub: https://miyako.github.io/4d-component-ssk-master/. **Site** (`.github/workflows/site.yml`) prepares it every three hours and after each merge:
+
+1. It looks for new official files, like Watch, but commits nothing.
+2. It builds the zips with all checks. If the data is the same as online, it stops here.
+3. It tests the zips in 4D and publishes them in one file with the page.
+
+- If a step fails, the page keeps the previous files. A large jump in the counts fails until the new counts are merged.
+- New data appears on the page before anyone has reviewed it. Releases still wait for the merge.
+- "Check for updates" reads GitHub's public API. The page holds no token, so it cannot start the workflow.
+- GitHub stops scheduled workflows after 60 days without activity in the repository. Turn them on again under Actions.
+
+To see the page on your own computer:
+
+```bash
+cd builder && python3 -m ssk && python3 -m ssk.web && cd ../site && npm ci && npm run dev
+```
+
 ## Source files
 
 | Folder | Contents |
@@ -130,6 +149,7 @@ The workbooks are made from the 保険番号マスタ tables that the [ORCA proj
 | `ssk/columns.py` | CSV column of each field |
 | `ssk/comment_links.py` | 記載事項等 |
 | `ssk/orca.py` | 地方公費 tables, PDF to workbook |
+| `ssk/web.py` | one zip and its description for the download page |
 | `ssk/kisai.py`, `ssk/kisai_rules.py` | 記載事項等 as in release 0.1.62 |
 | `ssk/reconcile.py` | comparison with the official 全件 files |
 | `ssk/checks.py` | all other checks |

@@ -1,0 +1,126 @@
+---
+import { readFileSync } from 'node:fs';
+import '@fontsource/zen-maru-gothic/500.css';
+import '@fontsource/zen-maru-gothic/700.css';
+import '../styles/page.css';
+import { text } from '../text.js';
+
+const { lang } = Astro.props;
+const t = text[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Written by builder/ssk/web.py; the page works from this even without JavaScript.
+const status = JSON.parse(readFileSync('public/data/status.json', 'utf-8'));
+const english = {
+  コメント: 'Comments', 医薬品: 'Medicines', 記載事項等: 'Required notes', 修飾語: 'Modifiers', 傷病名: 'Diseases',
+  診療行為: 'Procedures', 単位: 'Units', 地方公費: 'Local subsidies', 特定器材: 'Medical devices',
+};
+const size = (bytes) => (bytes / 1e6).toFixed(1) + ' MB';
+const time = new Date(status.updated).toLocaleString(t.live.locale, {
+  dateStyle: t.live.dates, timeStyle: 'short', timeZone: 'Asia/Tokyo' });
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#dcebe6" />
+    <link rel="icon" type="image/svg+xml" href={base + 'icon.svg'} />
+    <link rel="alternate" hreflang={lang === 'ja' ? 'en' : 'ja'} href={base + t.otherHref} />
+  </head>
+  <body data-base={base} data-version={status.version} data-text={JSON.stringify(t.live)}>
+    <header class="top">
+      <span class="name"><img src={base + 'icon.svg'} alt="" width="28" height="28" />{t.title}</span>
+      <a href={base + t.otherHref} lang={lang === 'ja' ? 'en' : 'ja'}>{t.other}</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>{t.heading}</h1>
+        <p>{t.lead}</p>
+        <svg class="art" viewBox="0 0 340 230" aria-hidden="true">
+          <defs>
+            <clipPath id="half"><rect x="-22" y="-10" width="22" height="20" /></clipPath>
+          </defs>
+          <g transform="rotate(-9 170 115)">
+            {[0, 1, 2].map((i) => (
+              <g transform={`translate(${14 + i * 104} 38)`}>
+                <rect width="104" height="150" fill="#fff" fill-opacity=".82" />
+                <path d="M10 14h84" stroke="#a9c6d3" stroke-width="3" />
+                <path d="M10 24h52" stroke="#a9c6d3" stroke-width="3" />
+                {i < 2 && <path d="M104 0v150" stroke="#7fa9bb" stroke-width="2" stroke-dasharray="5 5" />}
+                <g transform={`translate(${[36, 66, 40][i]} ${[70, 62, 84][i]}) rotate(${[-28, 34, 12][i]})`}>
+                  <rect x="-22" y="-10" width="44" height="20" rx="10" fill="#ffb199" />
+                  <rect x="-22" y="-10" width="44" height="20" rx="10" fill="#125c8c" clip-path="url(#half)" />
+                </g>
+                <g transform={`translate(${[70, 34, 74][i]} ${[108, 104, 118][i]}) rotate(${[20, -15, 50][i]})`}>
+                  <circle r="14" fill="#f6fbf9" stroke="#125c8c" stroke-width="2.500" />
+                  <path d="M-9 0H9" stroke="#125c8c" stroke-width="2.500" />
+                </g>
+                {i === 1 && <circle cx="72" cy="112" r="11" fill="#c23b22" />}
+                {i === 2 && <circle cx="34" cy="122" r="9" fill="#125c8c" />}
+              </g>
+            ))}
+          </g>
+        </svg>
+      </section>
+
+      <section class="bag" aria-label={t.download}>
+        <dl class="dates">
+          <div>
+            <dt>{t.updated}</dt>
+            <dd><time id="updated" datetime={status.updated}>{time}</time></dd>
+          </div>
+          <div>
+            <dt>{t.checked}</dt>
+            <dd id="checked">{t.unknown}</dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <a id="download" class="button main" href={base + 'data/' + status.bundle.file} download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+            <span>{t.download}<small>{t.format} <span id="size">{size(status.bundle.size)}</span></small></span>
+          </a>
+          <button id="check" class="button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5" /></svg>
+            <span>{t.check}</span>
+          </button>
+        </div>
+
+        <p id="message" class="message" role="status"></p>
+        <ol id="steps" class="steps" hidden>
+          {t.steps.map((step) => <li>{step}</li>)}
+        </ol>
+        <noscript><p class="message">{t.noscript}</p></noscript>
+      </section>
+
+      <section class="contents">
+        <h2>{t.contents}</h2>
+        <ul class="strip">
+          {status.files.map((f) => (
+            <li>
+              <span class="file">{f.file}</span>
+              <strong>{lang === 'en' && <em>{english[f.name]}</em>}<span lang="ja">{f.name}</span></strong>
+              <span class="records"><b data-file={f.file}>{f.records.toLocaleString('en')}</b>{t.records}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="how">
+        <h2>{t.how}</h2>
+        <div class="facts">
+          {t.facts.map(([head, body]) => <div><h3>{head}</h3><p>{body}</p></div>)}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>{t.sources}</p>
+      <p><a href="https://github.com/miyako/4d-component-ssk-master">{t.code}</a></p>
+    </footer>
+    <script src="../scripts/app.js"></script>
+  </body>
+</html>
