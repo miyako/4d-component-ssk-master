@@ -10,6 +10,7 @@ on:
       - 'rezept/**'
       - 'package.json'
       - '.github/workflows/**'
+      - '.github/actions/**'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +19,7 @@ permissions:
 jobs:
 
   check:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
 
@@ -40,22 +41,13 @@ jobs:
         working-directory: builder
         run: python3 -m ssk
 
-      - name: get tool version
-        id: tool
-        uses: miyako/4D/.github/actions/tool4d-get-version@v1
-
       - name: get tool4d
-        uses: miyako/4D/.github/actions/tool4d-download@v1
-        with:
-          platform: ${{ steps.tool.outputs.platform }}
-          branch: ${{ steps.tool.outputs.branch }}
-          version: ${{ steps.tool.outputs.version }}
-          build: ${{ steps.tool.outputs.build }}
-          arch: ${{ steps.tool.outputs.arch }}
+        id: tool
+        uses: ./.github/actions/tool4d-linux
 
       - name: test in 4D
         working-directory: builder
-        run: python3 -m ssk.acceptance --tool4d "${GITHUB_WORKSPACE}/tool4d.app/Contents/MacOS/tool4d"
+        run: python3 -m ssk.acceptance --tool4d "${{ steps.tool.outputs.path }}"
 
       - name: keep the zips
         uses: actions/upload-artifact@v4

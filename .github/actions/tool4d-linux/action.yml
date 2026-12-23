@@ -1,0 +1,24 @@
+name: Get tool4d for Linux
+description: Download the tool4d named in package.json, for an Ubuntu runner
+outputs:
+  path:
+    description: path of the tool4d executable
+    value: ${{ steps.get.outputs.path }}
+runs:
+  using: composite
+  steps:
+    - name: get tool4d
+      id: get
+      shell: bash
+      run: |
+        release=$(jq -r '.tool | "\(.branch)/\(.version)/\(.build)"' "${GITHUB_WORKSPACE}/package.json")
+        folder="${RUNNER_TEMP}/tool4d"
+        mkdir -p "${folder}"
+        curl -fsSL --retry 3 -o "${folder}.tar.xz" "https://resources-download.4d.com/release/${release}/linux/tool4d_linux.tar.xz"
+        tar xJf "${folder}.tar.xz" -C "${folder}"
+        missing=$(ldd "${folder}/bin/tool4d" | grep 'not found' || true)
+        if [ -n "${missing}" ]; then
+          echo "::error::tool4d needs libraries that are not installed: ${missing//$'\n'/;}"
+          exit 1
+        fi
+        echo "path=${folder}/bin/tool4d" >> "${GITHUB_OUTPUT}"
