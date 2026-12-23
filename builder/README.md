@@ -114,7 +114,7 @@ The series are kept apart because they overlap: both have an `s_20260501.csv`. �
 The table and the workbooks share the same 項番, so 診療行為 and 特定器材 are not matched by name. The workbooks are saved under their official number, e.g. `001732129.xlsx`.
 
 - Each 枝番 of the table is one element of `steps`. `条件` has one object for each step: 枝番, 条件区分, 非算定理由コメント, 入外区分, 算定回数 and 変更年月日 (when it starts to apply, which can be in the future).
-- `別表` is new: `Ⅰ`, `Ⅱ` or `Ⅳ`. 項番 is unique only within a 別表.
+- `別表` is new: `Ⅰ`, `Ⅱ` or `Ⅳ`. 項番 starts again in each 別表, and the two together can still have several items.
 - 医薬品 are not in the table. 別表Ⅱ names products, and a name must equal the 品名 of the price list or the name in the master. A name that is not found is reported.
 - 別表Ⅱ items come last. `診療行為コード` holds their 医薬品 codes, and `効能・効果` says when an instruction is limited to some indications. The workbook does not say which comments are alternatives, so each instruction has one step with all of them, and `条件` is blank.
 - An item appears more than once when its 診療行為 do not all take the same comments.

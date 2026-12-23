@@ -1,5 +1,13 @@
 社会保険診療報酬支払基金マスター
 
+# ダウンロード
+
+最新のマスターデータ（9ファイル）は、次のページからまとめてダウンロードできます。GitHubのアカウントは必要ありません。
+
+**https://miyako.github.io/4d-component-ssk-master/**
+
+3時間ごとに公式サイトを確認し、点検と4Dでのテストに合格したファイルだけを公開します。
+
 # 概要
 
 レセプトで使用する基本マスター情報をオブジェクトで返します。
@@ -16,11 +24,9 @@ $診療行為:=$rezept.診療行為.query("基本漢字名称 == :1"; "@術中�
 $医薬品:=$rezept.医薬品.query("後発品.項目.同一剤形・規格の後発医薬品がある先発医薬品 == :1"; "○")
 ```
 
-対象マスター: `コメント` `医薬品` `修飾語` `傷病名` `診療行為` `地方公費` `特定器材`
+対象マスター: `コメント` `医薬品` `記載事項等` `修飾語` `傷病名` `診療行為` `単位` `地方公費` `特定器材`
 
 **注記**: 医薬品は「処方箋に記載する一般名処方の標準的な記載」および「薬価基準収載品目リスト及び後発医薬品に関する情報」のデータをそれぞれ`.一般名` `.後発品`で参照できます。
-
-2024年3月5日の医薬品マスター（新レイアウト）は，令和6年度薬価改定及び診療報酬改定DX(医薬品マスターの拡充)に伴う項目が拡充されていますが，値が空です。`.項目.薬価基準収載年月日` `.一般名処方マスタ.一般名コード` `.一般名処方マスタ.一般名処方の標準的な記載` `.一般名処方マスタ.一般名処方加算対象区分` `.項目.抗HIV薬区分`は，マスター更新後に利用できます。
 
 ### .get("{master}";"{code}")
 
@@ -29,63 +35,74 @@ $診療行為:=$rezept.get("診療行為"; "150405210")
 $医薬品:=$rezept.get("医薬品"; "610406079")
 ```
 
-# [基本マスター](https://www.ssk.or.jp/seikyushiharai/tensuhyo/kihonmasta/index.html)
+### 最新データの取得
 
-|ファイル|更新日|ファイル名|
-|:-|:-|:-|
-|厚生労働省<br />医療保険が適用される医薬品について<br />[処方箋に記載する一般名処方の標準的な記載](https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/shohosen_250401.html)|令和7年8月14日適用|ippanmeishohoumaster_______.xlsx|
-|厚生労働省<br />医療保険が適用される医薬品について<br />[薬価基準収載品目リスト及び後発医薬品に関する情報](https://www.mhlw.go.jp/topics/2025/04/tp20250401-01.html)|令和7年8月14日適用|tp________-01_01.xlsx<br />tp________-01_02.xlsx<br />tp________-01_03.xlsx|
-|各先発医薬品の後発医薬品の有無に関する情報||未対応|
-|[医薬品](https://www.ssk.or.jp/seikyushiharai/tensuhyo/kihonmasta/r06/kihonmasta_04.html)|2025年8月13日+廃止項目|y_ALL________.zip|
-|[医科診療行為](https://www.ssk.or.jp/seikyushiharai/tensuhyo/kihonmasta/r06/kihonmasta_01.html)|2025年9月1日+廃止項目|s_ALL________.zip|
-|[労災診療行為](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rezeptsystem/index.html#HID6-2)|令和6年11月1日+廃止項目|ファイル名: rezept-master-01-yyyymmdd.csv|
-|[特定器材](https://www.ssk.or.jp/seikyushiharai/tensuhyo/kihonmasta/r06/kihonmasta_05.html)|2025年8月29日|t_ALL________.zip|
-|労災特定器材|令和6年5月28日+廃止項目|ファイル名: rezept-master-03-yyyymmdd.csv|
-|[コメント](https://www.ssk.or.jp/seikyushiharai/tensuhyo/kihonmasta/r06/kihonmasta_06.html)|2025年7月15日|c_ALL________.zip|
-|労災コメント|令和2年4月15日|ファイル名: rezept-master-06-yyyymmdd.csv|
-|[傷病名](https://www.ssk.or.jp/seikyushiharai/tensuhyo/kihonmasta/r06/kihonmasta_07.html)|2025年5月30日|b_ALL________.zip|
-|[修飾語](https://www.ssk.or.jp/seikyushiharai/tensuhyo/kihonmasta/r06/kihonmasta_08.html)|2025年6月2日|z_ALL________.zip|
-|歯科診療行為||未対応|
-|調剤行為||未対応|
-|歯式||未対応|
-|訪問看護療養費||未対応|
+```4d
+cs.ssk.GitHub.new()  //最新のマスターを非同期ダウンロードする
+```
 
-* 社会保険診療報酬支払基金のマスターは.zipのままインポートできます。テキストファイルでも構いません。なお，`修飾語` `傷病名`のマスターは拡張子が.txt，その他は.csvです。
-* `薬価基準収載品目リスト及び後発医薬品に関する情報` `処方箋に記載する一般名処方の標準的な記載`は.xlsxのままインポートできます。
+このリポジトリのReleasesから最新のデータをダウンロードします。データの更新だけであれば、コンポーネントを入れ替える必要はありません。
 
-* [厚生労働省のマスター](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rezeptsystem/index.html)は上記のとおりファイル名を変更してください。
+# 出典
+
+|マスター|ファイル名|
+|:-|:-|
+|[医科診療行為](https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.html)|s_yyyymmdd.csv, s_ALLyyyymmdd.zip|
+|[医薬品](https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.html)|y_yyyymmdd.csv, y_ALLyyyymmdd.zip|
+|[特定器材](https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.html)|t_yyyymmdd.csv, t_ALLyyyymmdd.zip|
+|[コメント](https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.html)、コメント関連テーブル|c_yyyymmdd.csv, c_ALLyyyymmdd.zip, ck_ALL_yyyymmdd.zip|
+|[傷病名](https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_07.html)|b_yyyymmdd.zip|
+|[修飾語](https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_08.html)|z_yyyymmdd.zip|
+|[労災診療行為、労災特定器材、労災コメント](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rezeptsystem/index.html)|rezept-master-01, 03, 06-yyyymmdd.csv|
+|[処方箋に記載する一般名処方の標準的な記載](https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/shohosen_260401.html)|ippanmeishohoumaster_yymmdd.xlsx|
+|[薬価基準収載品目リスト及び後発医薬品に関する情報](https://www.mhlw.go.jp/topics/2026/04/tp20260401-01.html)|tpyyyymmdd-01_01.xlsx, 01_02, 01_03|
+|[別表Ⅰ、別表Ⅱ、別表Ⅳ](https://www.mhlw.go.jp/stf/newpage_67729.html)（記載事項等）|beppyo1, 2, 4-*.xlsx|
+|[地方公費](https://www.orca.med.or.jp/receipt/users/chihoukouhi/index.html)（ORCA）|都道府県別の.xlsx（PDFの表から作成）|
+
+取り込んだファイルは[DATA](DATA)にあります。令和8年以降のファイルと地方公費の取得元は[DATA/manifest.json](DATA/manifest.json)に記録しています。
+
+未対応: 歯科診療行為、調剤行為、歯式、訪問看護療養費
 
 # 保守
 
-/DATA/配下のファイルを更新すると，自動的にGitHub Actionsが発動し，v20コンポーネントとファイル化したオブジェクトをReleasesにアップロードします。
+通常は、届いたプルリクエストを確認してマージするだけです。
 
-`package.json`の`release_name`にマスター更新日を入力してください。`version`は Github Actionsが自動的に更新し，`tag`となります。
+1. 毎日18:30ごろ、**Watch**が公式サイトを確認し、新しいファイルがあればプルリクエストを作成します。追加、変更、廃止されたレコードの一覧が付きます。
+2. **Check**がデータを作成し、4Dでテストします。
+3. マージすると**Export**がもう一度テストし、9個のデータファイルをReleasesに公開します。
 
+ダウンロードページは**Site**が自動で更新します。マージを待たないため、Releasesより先に新しいデータが載ることがあります。
 
+* プルリクエストの自動作成には、リポジトリの設定（Settings → Actions → General）で「Allow GitHub Actions to create and approve pull requests」を有効にしてください。無効の場合は、代わりにIssueでお知らせします。
+* Releasesのタイトルは`package.json`の`release_name`です。Watchのプルリクエストでは自動的に更新されます。`version`はGitHub Actionsが自動的に更新し、`tag`となります。
+* コンポーネント本体を公開するには、Actionsから**Publish**を手動で実行します。ビルドして署名したコンポーネントを、データファイルと一緒に公開します。
+* 60日間リポジトリに動きがないと、GitHubが定期実行を停止します。停止した場合は、Actionsで**Watch**と**Site**を有効に戻してください。
 
-* ローカルで実行する場合
+ローカルでデータを作成する場合（Python 3.12以降。4Dは不要です）
 
+```bash
+cd builder && python3 -m ssk
 ```
-tool4d.app/Contents/MacOS/tool4d \
- --project=rezept/Project/rezept.4DProject \
- --startup-method=regenerate \
- --skip-onstartup \
- --user-param="verbose,regenereate,export" \
- --create-data
-```
+
+作成したファイルは`dist`に保存されます。詳しくは[builder/README.md](builder/README.md)（英語）をご覧ください。
 
 # 記載事項等
 
-`別表Ⅰ 診療報酬明細書の「摘要」欄への記載事項等一覧 （医科）`に階層情報を付与した.xlsx形式をインポートして基本マスターと関連づけたオブジェクトです。
+「診療報酬明細書の『摘要』欄への記載事項等一覧」の別表Ⅰ（医科）、別表Ⅱ（医薬品）、別表Ⅳ（特定器材）と、コメント関連テーブルから作成したオブジェクトです。診療行為、特定器材、医薬品のコードと、必要なコメントを関連づけています。
 
-**TODO:** サンプルユーザーインタフェース
+```4d
+$記載事項等:=$rezept.記載事項等.query("診療行為コード = :1"; "@150405210@")
+```
+
+* `項番`は`別表`（`Ⅰ` `Ⅱ` `Ⅳ`）と組み合わせて参照してください。同じ組み合わせのレコードが複数あることもあるため、一意のキーとしては使用できません。
+* 別表Ⅲ（検査値）は未対応です。
 
 # 公費
 
 ```4d
 Form.parser:=cs.ssk.Rezept.new().公費()
 ```
-`/DATA/地方公費/`フォルダーのエクセルファイルをインポートしたオブジェクトです。検証番号をチェックし，制度の詳細を返します。
+日医標準レセプトソフト（ORCA）の都道府県別の表から作成した、`/DATA/地方公費/`フォルダーのエクセルファイルをインポートしたオブジェクトです。検証番号をチェックし，制度の詳細を返します。
 
 <img src="https://github.com/miyako/4d-component-ssk-master/assets/1725068/086b25b8-084a-450a-8d7c-6ea2ceb06de7" style="height:120px;width:auto" />
 
