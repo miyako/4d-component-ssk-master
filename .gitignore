@@ -26,3 +26,8 @@ data.6.zip
 data.7.zip
 data.8.zip
 data.9.zip
+dist/
+__pycache__/
+node_modules/
+site/.astro/
+site/public/data/

@@ -1,0 +1,154 @@
+name: Site
+
+# Prepare the download page: look for new official files, build and test the
+# nine zips, and publish them with the page. Nothing is committed or released.
+# If a step fails, the page that is online stays as it is.
+# The page shows the progress by the names of these jobs and steps (site/src/scripts/app.js).
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - 'builder/**'
+      - 'DATA/**'
+      - '.github/workflows/site.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/site.yml'
+
+permissions:
+  contents: read
+
+concurrency: site-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+
+jobs:
+
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      publish: ${{ steps.pack.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'pull_request' }}
+    steps:
+
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: pdftotext
+        run: sudo apt-get update -q && sudo apt-get install -qy poppler-utils
+
+      - name: look for new files
+        working-directory: builder
+        run: python3 -m ssk.watch
+
+      - name: build the files
+        working-directory: builder
+        run: python3 -m ssk
+
+      - name: pack
+        id: pack
+        working-directory: builder
+        run: python3 -m ssk.web --live https://miyako.github.io/4d-component-ssk-master/data/status.json
+
+      - name: keep the zips
+        if: steps.pack.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: files
+          path: |
+            dist/*.zip
+            site/public/data/*
+
+  test:
+    needs: prepare
+    if: needs.prepare.outputs.publish == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: get the zips
+        uses: actions/download-artifact@v4
+        with:
+          name: files
+
+      - name: get tool version
+        id: tool
+        uses: miyako/4D/.github/actions/tool4d-get-version@v1
+
+      - name: get tool4d
+        uses: miyako/4D/.github/actions/tool4d-download@v1
+        with:
+          platform: ${{ steps.tool.outputs.platform }}
+          branch: ${{ steps.tool.outputs.branch }}
+          version: ${{ steps.tool.outputs.version }}
+          build: ${{ steps.tool.outputs.build }}
+          arch: ${{ steps.tool.outputs.arch }}
+
+      - name: test in 4D
+        working-directory: builder
+        run: python3 -m ssk.acceptance --tool4d "${GITHUB_WORKSPACE}/tool4d.app/Contents/MacOS/tool4d"
+
+  page:
+    needs: [prepare, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: get the files
+        uses: actions/download-artifact@v4
+        with:
+          name: files
+
+      - name: build the page
+        working-directory: site
+        run: npm ci && npm run build
+
+      - name: upload
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  publish:
+    needs: page
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+
+      - name: deploy
+        id: deploy
+        uses: actions/deploy-pages@v4

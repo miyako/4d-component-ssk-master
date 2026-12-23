@@ -1,0 +1,799 @@
+{
+ "b_20270101.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_07.files/b_20270101.zip",
+  "modified": "Mon, 21 Dec 2026 01:10:39 GMT",
+  "size": 1304768,
+  "sha256": "3b0e31b9dee94bbeda4b959226e56639c603908735c1d31ec04d72f46e552249",
+  "rows": 28510
+ },
+ "beppyo1-001732129.xlsx": {
+  "url": "https://www.mhlw.go.jp/content/12400000/001732129.xlsx",
+  "modified": "Fri, 31 Jul 2026 08:51:29 GMT",
+  "size": 341232,
+  "sha256": "7bd26e05064d48b2a54fc2a241f7825d28980b378971cb8d30bbba845a3dcb69"
+ },
+ "beppyo2-001732131.xlsx": {
+  "url": "https://www.mhlw.go.jp/content/12400000/001732131.xlsx",
+  "modified": "Fri, 31 Jul 2026 08:51:26 GMT",
+  "size": 143490,
+  "sha256": "2651e1bc4cc9e43dc1e4a544912da94004b8be877f6979a6235e0ed0e1b00a83"
+ },
+ "beppyo4-001707272.xlsx": {
+  "url": "https://www.mhlw.go.jp/content/12400000/001707272.xlsx",
+  "modified": "Tue, 02 Jun 2026 08:37:03 GMT",
+  "size": 41630,
+  "sha256": "8cdfbfd8ffe5ea5bfd3641ea92db55fc6def58d617625f977b4833463086b804"
+ },
+ "c_20260417.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260417.csv",
+  "modified": "Fri, 17 Apr 2026 06:02:45 GMT",
+  "size": 1016158,
+  "sha256": "8c1176ac9d4ce8a29901cad5a845de04a6a7b843fb1dd13d7e67b633be9e899c",
+  "rows": 4626
+ },
+ "c_20260507.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260507.csv",
+  "modified": "Thu, 07 May 2026 08:16:18 GMT",
+  "size": 111607,
+  "sha256": "e839620ccb6e0d0b85c7435972ce834dbe97e965bb59fd10df878daa6e93be6d",
+  "rows": 440
+ },
+ "c_20260529.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260529.csv",
+  "modified": "Fri, 29 May 2026 08:49:51 GMT",
+  "size": 442872,
+  "sha256": "c71eb3a40fa79bc5cb3d5c290e4c5d71596416eec892603c47f60c1c958fdbf2",
+  "rows": 3691
+ },
+ "c_20260605.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260605.csv",
+  "modified": "Fri, 05 Jun 2026 08:26:16 GMT",
+  "size": 11922,
+  "sha256": "590c18153e9b24c7fd49c6c195f85527131f6f6a8df9c6b2b6edc0a4f5a8d8cf",
+  "rows": 67
+ },
+ "c_20260619.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260619.csv",
+  "modified": "Fri, 19 Jun 2026 09:17:23 GMT",
+  "size": 5973,
+  "sha256": "6842ae17c5ccee4db734742813458ddf292ba0a93b06386f5ac4dea9e48ed24b",
+  "rows": 33
+ },
+ "c_20260626.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260626.csv",
+  "modified": "Fri, 26 Jun 2026 08:37:51 GMT",
+  "size": 7770,
+  "sha256": "823419783010d68abb32ff8636fc5801a0d9bc4f447362d2e6a969ccee76a844",
+  "rows": 37
+ },
+ "c_20260724.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260724.csv",
+  "modified": "Fri, 24 Jul 2026 06:55:37 GMT",
+  "size": 541,
+  "sha256": "295adb0a2a6091b4dfda024b633d28c0b288ca90875a34fd83708764d7a5061d",
+  "rows": 2
+ },
+ "c_20260731.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260731.csv",
+  "modified": "Fri, 31 Jul 2026 07:51:30 GMT",
+  "size": 730,
+  "sha256": "3127bc5a20ada054ce546a49ca62f8733edb805088b101e71a7acad5cd2e9534",
+  "rows": 5
+ },
+ "c_20260807.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260807.csv",
+  "modified": "Fri, 07 Aug 2026 02:31:12 GMT",
+  "size": 144,
+  "sha256": "6c59d00a1247082017e2584bf43408b2deafce21f0a3d46db0350f6436daae5b",
+  "rows": 1
+ },
+ "c_20260911.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20260911.csv",
+  "modified": "Fri, 11 Sep 2026 01:22:31 GMT",
+  "size": 10010,
+  "sha256": "2a94e8375429c7b8d2d11822db21581cc34c12c0954880ea93afb43e964c6057",
+  "rows": 91
+ },
+ "c_20261001.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20261001.csv",
+  "modified": "Thu, 01 Oct 2026 05:30:15 GMT",
+  "size": 2176,
+  "sha256": "224ff455241ac1db32f8882e5d675696fe0fa1a97098f7896c8308878757c979",
+  "rows": 9
+ },
+ "c_20261112.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_20261112.csv",
+  "modified": "Thu, 12 Nov 2026 02:28:05 GMT",
+  "size": 408,
+  "sha256": "36fa8b61f4816197e3bb1dda854df38d6fa8d147b891aa2eff19c7b46aa4762d",
+  "rows": 2
+ },
+ "c_ALL20261112.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/c_ALL20261112.zip",
+  "modified": "Thu, 12 Nov 2026 02:27:59 GMT",
+  "size": 155423,
+  "sha256": "db69ef0bed1d90c31145482eb797a0b40f6d2f4fbabb2e91d5b41fb5b3c3008d",
+  "rows": 4509
+ },
+ "ck_ALL_20261112.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_06.files/ck_ALL_20261112.zip",
+  "modified": "Thu, 12 Nov 2026 02:32:46 GMT",
+  "size": 260019,
+  "sha256": "9b3e66e6389985f43143fdf4bec17a4c0ab2e4288923f0315063795438e53937",
+  "rows": 18281
+ },
+ "ippanmeishohoumaster_261204.xlsx": {
+  "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/dl/ippanmeishohoumaster_261204.xlsx",
+  "modified": "Thu, 03 Dec 2026 01:00:25 GMT",
+  "size": 122545,
+  "sha256": "c83b6417634a6e1a10e302772f3f1f2545a593c2265ae0627592c892e71699d9"
+ },
+ "rezept-master-01-20261104.csv": {
+  "url": "https://www.mhlw.go.jp/content/001699878.csv",
+  "modified": "Wed, 04 Nov 2026 05:02:21 GMT",
+  "size": 932452,
+  "sha256": "80c3f5c00bbed46593711981d3caf8e0fe698b33471c87e051ebd224067c2e8a",
+  "rows": 1178
+ },
+ "rezept-master-03-20260515.csv": {
+  "url": "https://www.mhlw.go.jp/content/001699880.csv",
+  "modified": "Fri, 15 May 2026 06:01:47 GMT",
+  "size": 2619,
+  "sha256": "706eac573073a47bb57404239709ebcbc06c037debb8c1c9958dd65c0157e05b",
+  "rows": 12
+ },
+ "rezept-master-06-20260204.csv": {
+  "url": "https://www.mhlw.go.jp/content/001650081.csv",
+  "modified": "Wed, 04 Feb 2026 06:04:35 GMT",
+  "size": 8440,
+  "sha256": "5797e9710ec156a74808ad61ca82725f2ba489013c8d5bf5c8deeb9d5550f5f2",
+  "rows": 45
+ },
+ "s_20260306.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260306.csv",
+  "modified": "Fri, 06 Mar 2026 02:55:23 GMT",
+  "size": 3068640,
+  "sha256": "6e09deedc4a689eee9c641fe84d110f04dc21181a2ac8090d8eb1229ddd66a7a",
+  "rows": 4996
+ },
+ "s_20260318.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260318.csv",
+  "modified": "Wed, 18 Mar 2026 07:02:42 GMT",
+  "size": 463565,
+  "sha256": "7260edcf2ad4c0c5e4b1ee3dc55627c3f0c41d938639ded5695855d5e399fc31",
+  "rows": 925
+ },
+ "s_20260325.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260325.csv",
+  "modified": "Thu, 26 Mar 2026 02:53:59 GMT",
+  "size": 161123,
+  "sha256": "a56de6b6715985c5456ead8f3c544b26fb16f51780d23241232a2e6db1f44ddb",
+  "rows": 295
+ },
+ "s_20260401.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260401.csv",
+  "modified": "Wed, 01 Apr 2026 04:05:57 GMT",
+  "size": 1264945,
+  "sha256": "5f8f4b0684fdde8f55fba1ce49dc9a93b46b0480061e78581d79443833fe4c04",
+  "rows": 2550
+ },
+ "s_20260410.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260410.csv",
+  "modified": "Fri, 10 Apr 2026 07:14:53 GMT",
+  "size": 199276,
+  "sha256": "3da87bd4e2030b602ee472547610cd42e4aaf89edb405eb24d6dd3362047ae80",
+  "rows": 395
+ },
+ "s_20260417.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260417.csv",
+  "modified": "Fri, 17 Apr 2026 06:52:19 GMT",
+  "size": 238405,
+  "sha256": "91e553c94c636533c2dc2c1dce2627faa95b33e8f1ef6d97fff323a645589403",
+  "rows": 472
+ },
+ "s_20260501.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260501.csv",
+  "modified": "Fri, 01 May 2026 07:18:20 GMT",
+  "size": 489217,
+  "sha256": "8055e7af0113f025b02fcd505103af451c018dcd243bdad6211ef6941830944d",
+  "rows": 1023
+ },
+ "s_20260522.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260522.csv",
+  "modified": "Fri, 22 May 2026 06:45:28 GMT",
+  "size": 29646,
+  "sha256": "c2053a17f97a284d6b18570a8351e1cad6d133f75b84fe4e282cefe66e1e5400",
+  "rows": 57
+ },
+ "s_20260601.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260601.csv",
+  "modified": "Mon, 01 Jun 2026 09:46:12 GMT",
+  "size": 106642,
+  "sha256": "e30d5e3dedeea19837384c5514a174589bdd2b4ffb73d961fda617da62382141",
+  "rows": 224
+ },
+ "s_20260605.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260605.csv",
+  "modified": "Fri, 05 Jun 2026 08:34:23 GMT",
+  "size": 209342,
+  "sha256": "d098cc1ba79efae1b943e8dfcdba8e93bd061abd04e52d74e690119843af70f5",
+  "rows": 448
+ },
+ "s_20260619.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260619.csv",
+  "modified": "Fri, 19 Jun 2026 08:48:11 GMT",
+  "size": 230771,
+  "sha256": "deaee4015c0c834d64121eeec9ecc42b28f8f81ff74ffded22deda10eb78ef90",
+  "rows": 427
+ },
+ "s_20260701.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260701.csv",
+  "modified": "Wed, 01 Jul 2026 04:13:32 GMT",
+  "size": 3848,
+  "sha256": "af6df5ae527573e03fbc6c95158f09f69df3b32c321fa9e7d9b9bad09290d25c",
+  "rows": 7
+ },
+ "s_20260724.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260724.csv",
+  "modified": "Fri, 24 Jul 2026 09:45:04 GMT",
+  "size": 237572,
+  "sha256": "5e54961108423acd2cc7ae9f1bbee3b8ec0fb3f5c3d4f58c2b72c9eefe438b10",
+  "rows": 512
+ },
+ "s_20260731.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260731.csv",
+  "modified": "Fri, 31 Jul 2026 06:52:02 GMT",
+  "size": 924,
+  "sha256": "a5a87c4b3207c207c25b51b7edaccddddad9145cf60972590a8d97c225cf113e",
+  "rows": 2
+ },
+ "s_20260901.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260901.csv",
+  "modified": "Tue, 01 Sep 2026 06:17:25 GMT",
+  "size": 3920,
+  "sha256": "050ed1374d0ea123e974feeb76eb16a45a1a715faa79b5551113abf59f251cb8",
+  "rows": 7
+ },
+ "s_20260911.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20260911.csv",
+  "modified": "Mon, 14 Sep 2026 02:42:20 GMT",
+  "size": 3403,
+  "sha256": "dbf35e23cae4d3ea7c1bf6c9b2b7f1300a5bac5261f42b97e490a5b3e2393b86",
+  "rows": 6
+ },
+ "s_20261001.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20261001.csv",
+  "modified": "Thu, 01 Oct 2026 06:13:12 GMT",
+  "size": 1468,
+  "sha256": "f856f45a8cd8307fb269d36b903da577571e6e9aab911120ba1ad12ce973ba95",
+  "rows": 2
+ },
+ "s_20261013.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20261013.csv",
+  "modified": "Tue, 13 Oct 2026 04:38:02 GMT",
+  "size": 3986,
+  "sha256": "3f4a9ab2aebebecc69feb97d36270bda614bf9fc10efbc1997e04387136d5b67",
+  "rows": 8
+ },
+ "s_20261102.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20261102.csv",
+  "modified": "Mon, 02 Nov 2026 06:05:20 GMT",
+  "size": 2043,
+  "sha256": "5c6fbda22083120883f52379e0c378f9cb28c15815f31f69b8357947ba520073",
+  "rows": 3
+ },
+ "s_20261201.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_20261201.csv",
+  "modified": "Tue, 01 Dec 2026 01:43:42 GMT",
+  "size": 3717,
+  "sha256": "48040b2296c41dcdf740987b9c81a878135f12604c2efa9f74b3f60b2c894865",
+  "rows": 5
+ },
+ "s_ALL20261201.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_01.files/s_ALL20261201.zip",
+  "modified": "Tue, 01 Dec 2026 05:03:27 GMT",
+  "size": 591702,
+  "sha256": "e08de0274e63c6b22b145bcd09219f6ed0e1924bc930ed6ac5c4edd640aad3d0",
+  "rows": 11841
+ },
+ "t_20260529.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_20260529.csv",
+  "modified": "Fri, 29 May 2026 08:46:16 GMT",
+  "size": 3636,
+  "sha256": "4199252e92a957df4bf4bd310e8d687989871bb13da12157acf55494eef06ff2",
+  "rows": 17
+ },
+ "t_20260831.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_20260831.csv",
+  "modified": "Mon, 31 Aug 2026 01:12:13 GMT",
+  "size": 8055,
+  "sha256": "505dc04f7bce57b7a8494c651aede232f8aacb7a604c2c3e37d26e00acfc3594",
+  "rows": 32
+ },
+ "t_20261001.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_20261001.csv",
+  "modified": "Thu, 01 Oct 2026 05:45:37 GMT",
+  "size": 662,
+  "sha256": "c9d275883559574218da1d8f8903e5889d1abc435a355bc0015b52c3bc121e02",
+  "rows": 3
+ },
+ "t_20261130.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_20261130.csv",
+  "modified": "Mon, 30 Nov 2026 01:08:44 GMT",
+  "size": 4303,
+  "sha256": "7c3182df6cc2d1524db977b4c4a177e5c9aefbad2ee75f724337a22f5f416596",
+  "rows": 19
+ },
+ "t_ALL20260305.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_ALL20260305.zip",
+  "skipped": "replaced by a later 全件 file"
+ },
+ "t_ALL20260501.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_ALL20260501.zip",
+  "modified": "Fri, 01 May 2026 05:23:24 GMT",
+  "size": 55748,
+  "sha256": "969982ed868b2113776e0daab25fee5aa08531f1782187cfb3b3cfead823d577",
+  "rows": 1388
+ },
+ "t_ALL20261130.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_05.files/t_ALL20261130.zip",
+  "modified": "Mon, 30 Nov 2026 01:08:50 GMT",
+  "size": 56967,
+  "sha256": "817a4642840647e48fd321bf4ea12ec90b82a6b52401e003f113662c0eef0b32",
+  "rows": 1421
+ },
+ "tp20261204-01_03.xlsx": {
+  "url": "https://www.mhlw.go.jp/topics/2026/04/xls/tp20261204-01_03.xlsx",
+  "modified": "Thu, 03 Dec 2026 01:02:12 GMT",
+  "size": 216743,
+  "sha256": "2358ca62a82cf53a23708a5c0909d92b2d4d03baa055c8cb9c9fc2be92ba8a7f"
+ },
+ "tp20261215-01_01.xlsx": {
+  "url": "https://www.mhlw.go.jp/topics/2026/04/xls/tp20261215-01_01.xlsx",
+  "modified": "Mon, 14 Dec 2026 01:11:36 GMT",
+  "size": 738027,
+  "sha256": "848694b2ece5ab8a5b8466b16a6eddfef3bdb6e3056dd52e45d05cdd03cb1598"
+ },
+ "tp20261215-01_02.xlsx": {
+  "url": "https://www.mhlw.go.jp/topics/2026/04/xls/tp20261215-01_02.xlsx",
+  "modified": "Mon, 14 Dec 2026 01:11:47 GMT",
+  "size": 392053,
+  "sha256": "bac0ec7834df975e5e92487eb7c32d9d2e0092296672f9666a1c39eff2e2e1cd"
+ },
+ "y_20260414.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260414.csv",
+  "modified": "Mon, 13 Apr 2026 05:29:27 GMT",
+  "size": 7489,
+  "sha256": "8ee094c330fe695292fc67d704b3a2163a3d822eced3fe9e78bbeabc771dc27f",
+  "rows": 24
+ },
+ "y_20260512.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260512.csv",
+  "modified": "Mon, 11 May 2026 07:04:49 GMT",
+  "size": 129998,
+  "sha256": "4bf820e91fd3f4bae879d510829fd334ee76ed52f64d368a0f77cc5ce5f5c1d6",
+  "rows": 838
+ },
+ "y_20260519.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260519.csv",
+  "modified": "Mon, 18 May 2026 06:48:50 GMT",
+  "size": 9912,
+  "sha256": "2a12cf25706ba1cd04174601ef5e3bd9aa820be8a133164669c03edd59ca6df9",
+  "rows": 32
+ },
+ "y_20260522.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260522.csv",
+  "modified": "Thu, 21 May 2026 09:02:45 GMT",
+  "size": 2010,
+  "sha256": "9381bfc158999365b2b6e3e7d57496fa65c26369a4ba21fc5c315647b92cd3ea",
+  "rows": 10
+ },
+ "y_20260611.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260611.csv",
+  "modified": "Thu, 11 Jun 2026 05:21:56 GMT",
+  "size": 26037,
+  "sha256": "eaf3d9a255e87e763ceb7d8800cb6c9d29d4c88b7b76904e3785b79dfba610ff",
+  "rows": 82
+ },
+ "y_20260619.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260619.csv",
+  "modified": "Fri, 19 Jun 2026 08:37:52 GMT",
+  "size": 218,
+  "sha256": "124ed68e7ab72a980dd639ab2a65a069d88ca1a14cf01e1ebd9d5b6fb8d3dea3",
+  "rows": 1
+ },
+ "y_20260630.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260630.csv",
+  "modified": "Tue, 30 Jun 2026 04:12:33 GMT",
+  "size": 40810,
+  "sha256": "8ec8396875638da2e860544a96e37e00e3784438432fcebbf80aa24dd7d66f7d",
+  "rows": 265
+ },
+ "y_20260714.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260714.csv",
+  "modified": "Tue, 14 Jul 2026 01:17:35 GMT",
+  "size": 4153,
+  "sha256": "4cb8180fc9bdb43ebe12766f8ea6575448027f21792ad621ca16b8e5e7c4e23c",
+  "rows": 23
+ },
+ "y_20260812.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260812.csv",
+  "modified": "Mon, 10 Aug 2026 02:17:54 GMT",
+  "size": 3975,
+  "sha256": "cc722da8295fbf5f8d062d2900034625c3e18555100697473d22907ba7d84af9",
+  "rows": 14
+ },
+ "y_20260911.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20260911.csv",
+  "modified": "Fri, 11 Sep 2026 01:51:06 GMT",
+  "size": 40810,
+  "sha256": "06cece34c49a1311480f89c36a1b555554bb917b5c6468c4ba2b3b93b463ef44",
+  "rows": 265
+ },
+ "y_20261001.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261001.csv",
+  "modified": "Thu, 01 Oct 2026 05:53:44 GMT",
+  "size": 339201,
+  "sha256": "3b94a1ca1081ee1fecbe1bce9646e3e5f13d2d909a149c0f5c47e1708ff69562",
+  "rows": 1022
+ },
+ "y_20261013.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261013.csv",
+  "modified": "Tue, 13 Oct 2026 04:34:01 GMT",
+  "size": 6394,
+  "sha256": "7fe72c2b3329751f148ac404212910dd3f720d97373577051903b608a12d51fd",
+  "rows": 29
+ },
+ "y_20261112.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261112.csv",
+  "modified": "Thu, 12 Nov 2026 02:45:45 GMT",
+  "size": 73685,
+  "sha256": "bd1b140aa2f6c73c09b5e2fd97b830f31fed8a9853395bb7d321a8eb4ff3436c",
+  "rows": 439
+ },
+ "y_20261203.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261203.csv",
+  "modified": "Tue, 15 Dec 2026 01:15:20 GMT",
+  "size": 11319,
+  "sha256": "1f2875aead1805074724fd7b37e3384fa040189b03b5f22e2bb0c192a6311650",
+  "rows": 32,
+  "page_rows": 163
+ },
+ "y_20261214.csv": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_20261214.csv",
+  "modified": "Mon, 14 Dec 2026 01:40:19 GMT",
+  "size": 565,
+  "sha256": "2eaaa6ba7203171a2b8bbd213caff27c097fff8088f8357210b3179e8a44ce3b",
+  "rows": 2
+ },
+ "y_ALL20260305.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20260305.zip",
+  "skipped": "replaced by a later 全件 file"
+ },
+ "y_ALL20260312.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20260312.zip",
+  "skipped": "replaced by a later 全件 file"
+ },
+ "y_ALL20260317.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20260317.zip",
+  "skipped": "replaced by a later 全件 file"
+ },
+ "y_ALL20260319.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20260319.zip",
+  "modified": "Thu, 19 Mar 2026 10:22:34 GMT",
+  "size": 814706,
+  "sha256": "2ebf3ca0d641718d9b3f36ed496b1db20f594bb8933d79e3d08f80ab95cc1098",
+  "rows": 18372
+ },
+ "y_ALL20261214.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_04.files/y_ALL20261214.zip",
+  "modified": "Tue, 15 Dec 2026 01:25:58 GMT",
+  "size": 877560,
+  "sha256": "a78952021c2c1764abeed58fc20ed4a3462b3ec932612e67f320785773a37bee",
+  "rows": 19466
+ },
+ "z_20270101.zip": {
+  "url": "https://www.hpdx.or.jp/seikyushiharai/tensuhyo/kihonmasta/kihonmasta_08.files/z_20270101.zip",
+  "modified": "Mon, 21 Dec 2026 01:15:58 GMT",
+  "size": 54941,
+  "sha256": "77c73e8a43d080f1d448e371267881e62f875f01f3ab1958ac8ce3271045dec1",
+  "rows": 2397
+ },
+ "地方公費/00": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p00/p00-zenken_mastertable.pdf",
+  "updated": "2024-04-03",
+  "sha256": "587482afc113a1cac57bb51ce0e43401afc609378c11f29f5986ffc64e80a114",
+  "schemes": 8
+ },
+ "地方公費/01": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p01/p01-hokkaido_mastertable.pdf",
+  "updated": "2026-12-22",
+  "sha256": "24e1c1e35bc8efa836b71eb37d38cb3a1a87dac19d9901b5371d29b8f69f0ae4",
+  "schemes": 107,
+  "notes": [
+   "未使用: 442"
+  ]
+ },
+ "地方公費/02": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p02/p02-aomori_mastertable.pdf",
+  "updated": "2026-08-12",
+  "sha256": "f8e27d2cce2d63ac8e2a4ead15ed7af5c0b9f57d6e4146bfa8e5f91a54baaa93",
+  "schemes": 33
+ },
+ "地方公費/03": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p03/p03-iwate_mastertable.pdf",
+  "updated": "2025-07-14",
+  "sha256": "41a5e195deae94daabd720bdd844f582048db26e755a29c4cb5a85d3670ab0f5",
+  "schemes": 22
+ },
+ "地方公費/04": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p04/p04-miyagi_mastertable.pdf",
+  "updated": "2026-04-15",
+  "sha256": "aa67dcde4b7faaf45328112087a68b7f03a9dfb6d13ffa8a07a09c3e96b7f673",
+  "schemes": 21
+ },
+ "地方公費/05": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p05/p05-akita_mastertable.pdf",
+  "updated": "2024-08-13",
+  "sha256": "8dc267bdba296a13704795085456fc2df8c98c2036e417719d78a73977434ce2",
+  "schemes": 26
+ },
+ "地方公費/06": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p06/p06-yamagata_mastertable.pdf",
+  "updated": "2017-07-21",
+  "sha256": "12e72d98dc1d16bbf579e40ce0b29a6c238dd022fa5f3dfd54792d7bc9b074a3",
+  "schemes": 6
+ },
+ "地方公費/07": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p07/p07-fukushima_mastertable_etc.pdf",
+  "updated": "2025-10-15",
+  "sha256": "ba5dd103267171fa50cd3b51f7e02b9c340c4a3fb1ca8182956d7e61d049f7d2",
+  "schemes": 37
+ },
+ "地方公費/08": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p08/p08-ibaraki_mastertable.pdf",
+  "updated": "2026-03-16",
+  "sha256": "ea1b7a571054156208f1b4f7dff711ba937dc029e1d798aaf54303537387b2fd",
+  "schemes": 27
+ },
+ "地方公費/09": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p09/p09-tochigi_mastertable.pdf",
+  "updated": "2025-04-28",
+  "sha256": "12587c2f668c76c88dde1d932fdc7bbae8519b2378f251cc66f128d5e3e0b89b",
+  "schemes": 13
+ },
+ "地方公費/10": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p10/p10-gunma_mastertable.pdf",
+  "updated": "2026-04-14",
+  "sha256": "ec49cf14feaa4ff5e735bf419443830292eb94f1a78182272ff70f0185596310",
+  "schemes": 32
+ },
+ "地方公費/11": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p11/p11-saitama_mastertable.pdf",
+  "updated": "2026-09-24",
+  "sha256": "1b62d5c18e01a6a7b7c30b59ee75ae17d469ea7898a1f9cbda85b346233a34dc",
+  "schemes": 99
+ },
+ "地方公費/12": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p12/p12-chiba_mastertable.pdf",
+  "updated": "2026-04-16",
+  "sha256": "1e508cd9e022f09b0af72633ad7e9d4a020434434d378e3c6c1f5e18cc18bf88",
+  "schemes": 37
+ },
+ "地方公費/13": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p13/p13-tokyo_mastertable.pdf",
+  "updated": "2025-04-22",
+  "sha256": "6de2b8ec1bfac52f5217a5154540710215f54b68a22ab4c0885360252ee711dc",
+  "schemes": 44
+ },
+ "地方公費/14": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p14/p14-kanagawa_mastertable.pdf",
+  "updated": "2026-08-12",
+  "sha256": "03c64d8bb6169f752537fac08d5e78388ff1988e93ffb98d35bb9820e4f97213",
+  "schemes": 35
+ },
+ "地方公費/15": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p15/p15-niigata_mastertable.pdf",
+  "updated": "2026-09-14",
+  "sha256": "d476228e16dd94dc622ebd8d571bd7f2c29a8a3654539a33195feb586498e36e",
+  "schemes": 61
+ },
+ "地方公費/16": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p16/p16-toyama_mastertable.pdf",
+  "updated": "2026-07-23",
+  "sha256": "aec858170a72abb61981dd8f3593bd7804b608df45287c03c52d98b8d457de62",
+  "schemes": 15
+ },
+ "地方公費/17": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p17/p17-ishikawa_mastertable.pdf",
+  "updated": "2025-12-16",
+  "sha256": "479125ecc0652ce98fe6fe4aed6d85092cc6487bafb9c4d854a88b5c9d40d02a",
+  "schemes": 17
+ },
+ "地方公費/18": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p18/p18-fukui_mastertable.pdf",
+  "updated": "2020-10-16",
+  "sha256": "7a68c6a405f72070603d2248134ec78d2b68aa4eadb41fc01eb38404429315bd",
+  "schemes": 10
+ },
+ "地方公費/19": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p19/p19-yamanashi_mastertable.pdf",
+  "updated": "2025-02-13",
+  "sha256": "393e5420a95d2015ce4069e537888177b8f64cc29518605d53b3b56fecf0b1b4",
+  "schemes": 9
+ },
+ "地方公費/20": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p20/p20-nagano_mastertable.pdf",
+  "updated": "2025-07-31",
+  "sha256": "67443cc38f4fe6dfc18d1ad8ef1b9446e668098ea2353fee0c0ecd9ef5392b77",
+  "schemes": 39
+ },
+ "地方公費/21": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p21/p21-gifu_mastertable.pdf",
+  "updated": "2026-08-24",
+  "sha256": "08b510e0874c61e2bcb814ebb8f5855a9c3475385aa4ee138275529fca270676",
+  "schemes": 63
+ },
+ "地方公費/22": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p22/p22-shizuoka_mastertable.pdf",
+  "updated": "2026-09-29",
+  "sha256": "a0d0cba28acbc02058da001eabd0442e85075be0c70a1b09c19ab2e6d79a9a57",
+  "schemes": 28
+ },
+ "地方公費/23": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p23/p23-aichi_mastertable.pdf",
+  "updated": "2026-11-11",
+  "sha256": "a9620fa605a978227eff38f9f1a895c3042348fa502e1b13a08f910a0a00a351",
+  "schemes": 30
+ },
+ "地方公費/24": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p24/p24-mie_mastertable.pdf",
+  "updated": "2025-08-13",
+  "sha256": "b1c0a9cc0ac4d110ae8c44b19dcabfade40521d2fcd761deeda6aea708cde36b",
+  "schemes": 22
+ },
+ "地方公費/25": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p25/p25-shiga_mastertable.pdf",
+  "updated": "2026-08-07",
+  "sha256": "be9950cc2502059e660e7fd0806dffd7b12141cea8c0d5917bd67553fe7b7efd",
+  "schemes": 63
+ },
+ "地方公費/26": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p26/p26-kyoto_mastertable.pdf",
+  "updated": "2026-08-07",
+  "sha256": "23ab730999603e682d17557943aebbd1726209959a87c9b9bb5cd0630f282d21",
+  "schemes": 30
+ },
+ "地方公費/27": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p27/p27-osaka_mastertable.pdf",
+  "updated": "2025-03-18",
+  "sha256": "715e00500b9b1394f8520960114456647f714c7164c08b92ec617e83cfc376e7",
+  "schemes": 51,
+  "notes": [
+   "1日上限回数: empty for 保険番号 387"
+  ]
+ },
+ "地方公費/28": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p28/p28-hyogo_mastertable.pdf",
+  "updated": "2026-08-28",
+  "sha256": "4b28998dc9aec127513796ca572382b9fea809733630b28966254426089a8399",
+  "schemes": 149
+ },
+ "地方公費/29": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p29/p29-nara_mastertable.pdf",
+  "updated": "2026-07-15",
+  "sha256": "c77c7cbc22b3fbd004d3189429eb7c90e3fda9103d3364128aa0dba0353cf65d",
+  "schemes": 32
+ },
+ "地方公費/30": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p30/p30-wakayama_mastertable.pdf",
+  "updated": "2026-10-23",
+  "sha256": "aab08fbaff653d1695c7a358dd42f9538d293b5438107f244c4507d122dc1aa4",
+  "schemes": 28
+ },
+ "地方公費/31": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p31/p31-tottori_mastertable.pdf",
+  "updated": "2025-03-10",
+  "sha256": "cce536f378fa6f2287f17abab40b59c287fd1fe59c60762decb53209b488ebbf",
+  "schemes": 36
+ },
+ "地方公費/32": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p32/p32-shimane_mastertable.pdf",
+  "updated": "2026-12-22",
+  "sha256": "c90b65077765cd97bc398ae4104bbb3816b15829496c61e578463563422c50c2",
+  "schemes": 23
+ },
+ "地方公費/33": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p33/p33-okayama_mastertable.pdf",
+  "updated": "2024-08-21",
+  "sha256": "ec076d657765657e6fa5ba569ebebf6084b7f5698824f9775540a0246b9c38e3",
+  "schemes": 47
+ },
+ "地方公費/34": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p34/p34-hiroshima_mastertable.pdf",
+  "updated": "2026-12-15",
+  "sha256": "8018fe373347d7e0c48fee199d4602d14d69d0f25f09b35594254b88cf9dede6",
+  "schemes": 22
+ },
+ "地方公費/35": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p35/p35-yamaguchi_mastertable.pdf",
+  "updated": "2025-09-16",
+  "sha256": "7a683bb2c90f1c33979fe60143eefba1e902cda7ee896eee4e1767ebb85251c3",
+  "schemes": 33
+ },
+ "地方公費/36": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p36/p36-tokushima_mastertable.pdf",
+  "updated": "2026-06-29",
+  "sha256": "b64cdefd18cbc6ba0505b2c00c749d566e8a69329fc3d12c3b65c0b67b47cbba",
+  "schemes": 10
+ },
+ "地方公費/37": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p37/p37-kagawa_mastertable.pdf",
+  "updated": "2026-10-16",
+  "sha256": "cea2d6de8af5f8310bcb7c05b10a10ea5aa220b116c3c99159cc541ce784074c",
+  "schemes": 47,
+  "notes": [
+   "年齢（開始－終了）: no dash in 1 3"
+  ]
+ },
+ "地方公費/38": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p38/p38-ehime_mastertable.pdf",
+  "updated": "2021-08-13",
+  "sha256": "bb3d79d3a8edfe3d749866327318092aed75932a43e8d4ac26036ee7ca996dd4",
+  "schemes": 7
+ },
+ "地方公費/39": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p39/p39-kochi_mastertable.pdf",
+  "updated": "2026-04-01",
+  "sha256": "79f969f2367e1cf91d9073708b346e537de7f4927f0585478ba5ba7c20567e48",
+  "schemes": 25
+ },
+ "地方公費/40": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p40/p40-fukuoka_mastertable.pdf",
+  "updated": "2026-11-26",
+  "sha256": "8acaf29c83ab58e3b71979f5ef6a99ae4862e265a110dd6752cf5ea2d3c7598d",
+  "schemes": 91
+ },
+ "地方公費/41": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p41/p41-saga_mastertable.pdf",
+  "updated": "2026-12-09",
+  "sha256": "94a509ded50b2fc60c7a1697c47f8579433f7833118f719e840bdf9c6cc1a0b3",
+  "schemes": 21
+ },
+ "地方公費/42": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p42/p42-nagasaki_mastertable.pdf",
+  "updated": "2026-11-17",
+  "sha256": "f1892a76295502eb4f9417cac17d902a2b5c998674622601df4d8fe97b60029a",
+  "schemes": 29
+ },
+ "地方公費/43": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p43/p43-kumamoto_mastertable-20261231.pdf",
+  "updated": "2025-10-15",
+  "sha256": "bc8cc1fbf3abbab4834bb354538e1f1470c43099949d111c0377fadd9d3e63b8",
+  "schemes": 37
+ },
+ "地方公費/44": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p44/p44-oita_mastertable.pdf",
+  "updated": "2026-02-12",
+  "sha256": "94e8bc1b7feba0f4579c8f4eb396dbacae8d7eace424ec9fbc299b55f410de19",
+  "schemes": 30
+ },
+ "地方公費/45": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p45/p45-miyazaki_mastertable.pdf",
+  "updated": "2025-05-14",
+  "sha256": "e7a1dab7d0391be33f534b109df541b713df2c2642b870323708304321fa2373",
+  "schemes": 23
+ },
+ "地方公費/46": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p46/p46-kagoshima_mastertable.pdf",
+  "updated": "2025-03-07",
+  "sha256": "ddde730fe70e74a1473a1b4a1a71ae6266d025c81ccba61154984cddd565c93e",
+  "schemes": 5
+ },
+ "地方公費/47": {
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p47/p47-okinawa_mastertable.pdf",
+  "updated": "2024-12-17",
+  "sha256": "3331223fe914cfb8b2f9e615d39c6f85ef0254f9820f3cea904ea47927d1fad0",
+  "schemes": 7
+ }
+}

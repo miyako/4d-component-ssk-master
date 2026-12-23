@@ -1,0 +1,64 @@
+name: Check
+
+# Build the nine zips and test them in 4D, without releasing anything.
+
+on:
+  pull_request:
+    paths:
+      - 'DATA/**'
+      - 'builder/**'
+      - 'rezept/**'
+      - 'package.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the tests rebuild release 0.1.64 from its tag
+
+      - name: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: test
+        working-directory: builder
+        run: python3 -m unittest discover -s tests
+
+      - name: build
+        working-directory: builder
+        run: python3 -m ssk
+
+      - name: get tool version
+        id: tool
+        uses: miyako/4D/.github/actions/tool4d-get-version@v1
+
+      - name: get tool4d
+        uses: miyako/4D/.github/actions/tool4d-download@v1
+        with:
+          platform: ${{ steps.tool.outputs.platform }}
+          branch: ${{ steps.tool.outputs.branch }}
+          version: ${{ steps.tool.outputs.version }}
+          build: ${{ steps.tool.outputs.build }}
+          arch: ${{ steps.tool.outputs.arch }}
+
+      - name: test in 4D
+        working-directory: builder
+        run: python3 -m ssk.acceptance --tool4d "${GITHUB_WORKSPACE}/tool4d.app/Contents/MacOS/tool4d"
+
+      - name: keep the zips
+        uses: actions/upload-artifact@v4
+        with:
+          name: zips
+          path: dist/*.zip
