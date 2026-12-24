@@ -15,7 +15,7 @@ const storage = {
   set(value) { try { localStorage.setItem(SEEN, value); } catch { /* private window */ } },
 };
 
-const local = (iso) => new Date(iso).toLocaleString('ja-JP', { dateStyle: 'long', timeStyle: 'short' });
+const local = (iso, timeStyle = 'short') => new Date(iso).toLocaleString('ja-JP', { dateStyle: 'long', timeStyle });
 
 function message(text, kind = '') {
   $('message').textContent = text;
@@ -85,10 +85,12 @@ async function check(followed = false) {
     message(say.offline, 'note');
     return;
   }
+  // When this page last asked, not when the workflow last ran (the message says that).
+  // With seconds, so that a second click in the same minute shows too.
+  $('checked').textContent = local(Date.now(), 'medium');
   try {
     const runs = (await getJson(RUNS)).workflow_runs;
     const good = runs.find((r) => r.conclusion === 'success');
-    if (good) $('checked').textContent = local(good.updated_at);
     const active = runs.find((r) => r.status !== 'completed');
     if (active && !changed) {
       const now = stage((await getJson(active.jobs_url)).jobs);
