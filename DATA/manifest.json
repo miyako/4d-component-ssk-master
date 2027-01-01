@@ -14,7 +14,7 @@
  },
  "beppyo2-001732131.xlsx": {
   "url": "https://www.mhlw.go.jp/content/12400000/001732131.xlsx",
-  "modified": "Fri, 31 Jul 2026 08:51:25 GMT",
+  "modified": "Fri, 31 Jul 2026 08:51:26 GMT",
   "size": 143490,
   "sha256": "2651e1bc4cc9e43dc1e4a544912da94004b8be877f6979a6235e0ed0e1b00a83"
  },
@@ -781,9 +781,9 @@
   "schemes": 29
  },
  "地方公費/43": {
-  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p43/p43-kumamoto_mastertable-20261231.pdf",
-  "updated": "2025-10-15",
-  "sha256": "bc8cc1fbf3abbab4834bb354538e1f1470c43099949d111c0377fadd9d3e63b8",
+  "url": "https://ftp.orca.med.or.jp/pub/data/receipt/chihoukouhi/p43/p43-kumamoto_mastertable.pdf",
+  "updated": "2026-12-21",
+  "sha256": "189db543cbd42864a7b138780265087d339d9d773a2b05c69f65fd37bec73c6f",
   "schemes": 37
  },
  "地方公費/44": {
